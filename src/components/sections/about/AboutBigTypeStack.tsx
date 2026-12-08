@@ -35,8 +35,8 @@ const AboutBigTypeStack = ({
   founderName = "Daniel Tanoni",
   founderRole = "Founder & Master Craftsman",
   founderQuote = "Furniture belongs to the place. The brief comes first — dimensions, setting, purpose, and the people who will use it. We develop made-to-order furniture to respond directly to those requirements.",
-  founderImageSrc = "photo://Daniel Tanoni founder Bali Best Buy Furniture custom woodworking craftsman portrait",
-  founderImageAlt = "Daniel Tanoni - Founder of Bali Best Buy Furniture",
+  founderImageSrc = "https://img.b2bpic.net/free-photo/handsome-carpenter-working-with-wood_1157-26112.jpg",
+  founderImageAlt = "Handsome carpenter working with a wood",
   items = [
     {
       title: "20+ Years of Craftsmanship",
@@ -53,8 +53,8 @@ const AboutBigTypeStack = ({
   ],
   model,
   media = "image",
-  productImageSrc = "photo://custom teak furniture woodworking workshop Bali craftsman",
-  productImageAlt = "Bali Best Buy Furniture custom teak workshop in Kerobokan Bali",
+  productImageSrc = "https://img.b2bpic.net/free-photo/artisan-doing-woodcutting_23-2150600746.jpg",
+  productImageAlt = "Artisan doing woodcutting",
   ariaLabel,
   className,
 }: AboutBigTypeStackProps) => {
