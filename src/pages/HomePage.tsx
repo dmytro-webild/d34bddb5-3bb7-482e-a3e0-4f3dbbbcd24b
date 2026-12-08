@@ -52,8 +52,8 @@ export default function HomePage() {
           founderName="Daniel Tanoni"
           founderRole="Founder & Master Director"
           founderQuote="Furniture belongs to the place. The brief comes first — dimensions, setting, purpose, and the people who will use it. We develop made-to-order furniture to respond directly to those requirements."
-          founderImageSrc="https://img.b2bpic.net/free-photo/man-working-his-wood-shop-with-tools-equipment_23-2150861557.jpg"
-          founderImageAlt="Man working in his wood shop with tools and equipment"
+          founderImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796713897275-ezngragf.png"
+          founderImageAlt="Daniel Tanoni, Founder & Master Director of Bali Best Buy Furniture"
           items={[
             {
               title: "20+ Years of Craftsmanship",
