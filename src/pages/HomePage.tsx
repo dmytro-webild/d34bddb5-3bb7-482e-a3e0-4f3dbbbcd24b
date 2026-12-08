@@ -107,7 +107,7 @@ export default function HomePage() {
               title: "Custom Cabinetry",
               type: "Kitchens, storage and built-in furniture",
               value: "Made to Order",
-              imageSrc: "https://images.pexels.com/photos/38199516/pexels-photo-38199516.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=38199516",
+              imageSrc: "https://images.pexels.com/photos/8089082/pexels-photo-8089082.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=8089082",
               imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
             }
           ]}
