@@ -118,11 +118,42 @@ const CapabilityCard = ({ item, index, last, reduce, fallbackImageSrc, fallbackI
   );
 };
 
+const DEFAULT_ITEMS: Part[] = [
+  {
+    title: "Villas & Private Homes",
+    type: "Dining, living, bedroom and storage pieces",
+    value: "Made to Order",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
+    imageAlt: "Dining, living, bedroom and storage pieces for private villas"
+  },
+  {
+    title: "Resorts & Hospitality",
+    type: "Guest rooms, reception, lounges and poolside furniture",
+    value: "Made to Order",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
+    imageAlt: "Guest rooms, reception, lounges and poolside furniture for resorts"
+  },
+  {
+    title: "Restaurants & Cafes",
+    type: "Tables, chairs, benches and guest-facing furniture",
+    value: "Made to Order",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
+    imageAlt: "Tables, chairs, benches and guest-facing furniture for restaurants and cafes"
+  },
+  {
+    title: "Custom Cabinetry",
+    type: "Kitchens, storage and built-in furniture",
+    value: "Made to Order",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
+    imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
+  }
+];
+
 const ProductPartsLedger = ({
   label = "BBBF CAPABILITIES",
   title = "OUR CAPABILITIES",
   script = "Tailored Craftsmanship for Villas, Resorts, Restaurants & Cabinetry",
-  items = [],
+  items = DEFAULT_ITEMS,
   model,
   media = "image",
   productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
