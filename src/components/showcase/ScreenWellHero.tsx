@@ -23,15 +23,14 @@ type ScreenWellHeroProps = {
 };
 
 const DEFAULT_TEAK_SCREENS = [
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-14yqqu2v.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-37k4l0t5.jpg",
-  "https://img.b2bpic.net/free-photo/wooden-table-with-metal-legs-with-wooden-wall_181624-29981.jpg",
-  "https://img.b2bpic.net/free-photo/handsome-carpenter-working-with-wood_1157-26112.jpg",
-  "https://img.b2bpic.net/free-photo/artisan-doing-woodcutting_23-2150600746.jpg",
-  "https://img.b2bpic.net/free-photo/man-working-his-wood-shop-with-tools-equipment_23-2150861557.jpg",
-  "https://img.b2bpic.net/free-photo/male-wood-worker-his-shop-working-with-tools-equipment_23-2150861596.jpg",
 ];
 
 const RADIUS = 5;

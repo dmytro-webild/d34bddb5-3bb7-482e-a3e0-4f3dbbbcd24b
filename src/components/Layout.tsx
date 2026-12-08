@@ -13,6 +13,7 @@ export default function Layout() {
             { text: "Capabilities", href: "#capabilities" },
             { text: "Selected Projects", href: "#projects" },
             { text: "Process", href: "#process" },
+            { text: "References", href: "#references" },
             { text: "FAQ", href: "#faq" },
           ]}
           button={{

@@ -3,6 +3,7 @@ import AboutBigTypeStack from "@/components/sections/about/AboutBigTypeStack";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
 import MetricsMechanicalHeart from "@/components/sections/metrics/MetricsMechanicalHeart";
 import TestimonialAxisCounter from "@/components/sections/testimonial/TestimonialAxisCounter";
+import SelectedReferences from "@/components/sections/references/SelectedReferences";
 import FaqTrackedRows from "@/components/sections/faq/FaqTrackedRows";
 import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -15,7 +16,7 @@ export default function HomePage() {
       <ScrollToneBackdrop />
 
       <ModelStage
-        src="https://img.b2bpic.net/free-photo/wooden-table-with-metal-legs-with-wooden-wall_181624-29981.jpg"
+        src="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
         scale={1.2}
       />
 
@@ -25,90 +26,103 @@ export default function HomePage() {
         <HeroWordmarkDial
           title="BALI BEST BUY"
           modelPose={{ rx: -15, ry: 45, radius: 7.5, scale: 0.95 }}
-          colorLabel="MADE TO ORDER SINCE 2005"
+          colorLabel="FURNITURE MADE TO ORDER"
           items={[
             {
-              name: "Bespoke Made-to-Order Teak Furniture & Custom Joinery for Villas, Resorts & Restaurants"
+              name: "Furniture made to order. Custom teak craftsmanship & bespoke joinery for private villas, luxury resorts and restaurants across Bali & worldwide."
             }
           ]}
-          modelLabel="EST. BALI"
-          model="2005"
+          modelLabel="KEROBOKAN, BALI"
+          model="EST. 2005"
           introDelay={2.6}
           media="model"
-          productImageAlt="Bali Best Buy Furniture custom made to order design"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
+          productImageAlt="Bali Best Buy Furniture custom made to order teak design"
         />
       </div>
 
       <div id="about" data-webild-section="AboutBigTypeStack" data-webild-section-id="AboutBigTypeStack-1" data-section="about">
         <AboutBigTypeStack
-          title="OUR STORY & FOUNDER"
+          title="THE COMPANY & FOUNDER"
           lines={[
-            "FOUNDED BY DANIEL TANONI",
+            "FURNITURE BELONGS TO THE PLACE",
             "BRIEF FIRST",
             "CUSTOM TEAK",
             "EST. 2005"
           ]}
-          script="Established 2005 · Kerobokan, Bali"
+          script="A Bali Business · A Custom Approach · Est. 2005"
           founderName="Daniel Tanoni"
           founderRole="Founder & Master Director"
-          founderQuote="Furniture belongs to the place. The brief comes first — dimensions, setting, purpose, and the people who will use it. We develop made-to-order furniture to respond directly to those requirements."
+          founderQuote="Furniture belongs to the place. The brief comes first: dimensions, setting, purpose and the people who will use it. We develop made-to-order furniture to respond to those requirements, rather than asking spaces to adapt to standard pieces."
           founderImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796713897275-ezngragf.png"
           founderImageAlt="Daniel Tanoni, Founder & Master Director of Bali Best Buy Furniture"
           items={[
             {
-              title: "20+ Years of Craftsmanship",
-              description: "Founded in 2005 by Daniel Tanoni in Kerobokan, Bali, BBBF has grown into a leading made-to-order furniture studio, handcrafting custom solid teak furniture and joinery for luxury private villas, boutique resorts, and fine dining spaces."
+              title: "A Bali Business & Custom Approach",
+              description: "Founded by Daniel Tanoni in 2005, Bali Best Buy Furniture is based in Kerobokan, Bali and specialises in made-to-order furniture. Our work spans private residences, villas, hotels, resorts, restaurants and commercial environments with clients in Indonesia and overseas."
             },
             {
-              title: "Furniture Belongs to the Space",
-              description: "Every commission begins with the architectural brief—dimensions, layout, spatial purpose, and living style. Rather than asking spaces to adapt to standard mass-produced items, we engineer bespoke pieces that elevate every room."
+              title: "The Brief Comes First",
+              description: "The brief comes first: dimensions, setting, purpose and the people who will use it. We develop made-to-order furniture to respond to those requirements, rather than asking spaces to adapt to standard pieces."
             },
             {
-              title: "Kerobokan & Lombok Workshops",
-              description: "With dedicated artisan workshops in Kerobokan (Bali) and Praya Barat (Lombok), our team manages everything from raw teak kiln-drying and custom joinery to hand-finishing, export packaging, and white-glove installation."
+              title: "Bali & Lombok Workshops",
+              description: "From raw teak selection and kiln drying to master hand-carving, joinery assembly and finishing at our Kerobokan (Bali) and Praya Barat (Lombok) workshops, our experienced team brings every brief to life."
             }
           ]}
           media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/male-wood-worker-his-shop-working-with-tools-equipment_23-2150861596.jpg"
-          productImageAlt="Male wood worker in his shop working with tools and equipment"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
+          productImageAlt="Bali Best Buy Furniture workshop craftsmanship"
         />
       </div>
 
       <div id="capabilities" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="capabilities">
         <ProductPartsLedger
-          label="BBBF CAPABILITIES"
-          title="OUR CAPABILITIES"
-          script="Tailored Craftsmanship for Villas, Resorts, Restaurants & Cabinetry"
+          label="WHAT WE DO"
+          title="BUILT AROUND THE BRIEF"
+          script="From a single custom piece to coordinated furniture for several rooms across residential and commercial projects"
           items={[
             {
               title: "Villas & Private Homes",
-              type: "Dining, Living, Bedroom, Storage & Custom Vanities",
-              value: "Made to Order"
+              type: "Dining, living, bedroom and storage pieces.",
+              value: "Made to Order",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
+              imageAlt: "Made-to-order dining and living furniture for private villas"
             },
             {
               title: "Resorts & Hospitality",
-              type: "Guest Suites, Lobby Seating, Reception & Lounges",
-              value: "Made to Order"
+              type: "Guest rooms, reception, lounges and poolside furniture.",
+              value: "Made to Order",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
+              imageAlt: "Resort lobby and guest room custom teak furniture"
             },
             {
               title: "Restaurants & Cafes",
-              type: "Dining Tables, Solid Teak Chairs, Banquettes & Bars",
-              value: "Made to Order"
+              type: "Tables, chairs, benches and guest-facing furniture.",
+              value: "Made to Order",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
+              imageAlt: "Restaurant dining tables and solid teak chairs"
             },
             {
               title: "Custom Cabinetry",
-              type: "Kitchen Cabinets, Wardrobes & Architectural Joinery",
-              value: "Made to Order"
+              type: "Kitchens, storage and built-in furniture.",
+              value: "Made to Order",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
+              imageAlt: "Custom fitted kitchen cabinetry and architectural joinery"
             },
             {
               title: "Outdoor & Poolside",
-              type: "Daybeds, Sun Loungers & Weatherproof Teak Sets",
-              value: "Solid Teak & Rattan"
+              type: "Daybeds, loungers and outdoor furniture sets.",
+              value: "Solid Teak",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
+              imageAlt: "Weatherproof teak outdoor pool loungers and dining sets"
             },
             {
               title: "Spa & Wellness",
-              type: "Massage Beds & Specialist Wellness Furniture",
-              value: "Custom Teak"
+              type: "Massage beds and specialist furniture.",
+              value: "Custom Teak",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
+              imageAlt: "Specialist teak massage beds and wellness furniture"
             }
           ]}
           model={{
@@ -117,8 +131,8 @@ export default function HomePage() {
             scale: 0.75
           }}
           media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg"
-          productImageAlt="Vinaka Villa Canggu outdoor dining set by Bali Best Buy Furniture"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
+          productImageAlt="Bali Best Buy Furniture custom capabilities overview"
         />
       </div>
 
@@ -126,150 +140,118 @@ export default function HomePage() {
         <MetricsMechanicalHeart
           titleMuted="SELECTED"
           title="PROJECTS"
-          script="Showcase of Hospitality, Dining & Luxury Villa Projects in Bali & Lombok"
+          script="Real spaces. Made-to-order furniture. Six documented hospitality, residential and restaurant projects."
           items={[
             {
-              label: "01 / Hiliwatu Resort (Ubud)",
-              value: "Made-to-order furniture for guest suites, lobby seating, cafe settings, and poolside outdoor lounges."
+              label: "01 / Hiliwatu Resort",
+              location: "Ubud / Bali",
+              value: "Made-to-order furniture for guest rooms, lobby seating, cafe settings and poolside areas."
             },
             {
-              label: "02 / Lokale Resort & Villa (Pererenan)",
-              value: "Custom reception desks, front office joinery, and shared lounge furniture within the resort environment."
+              label: "02 / Lokale Resort & Villa",
+              location: "Pererenan / Bali",
+              value: "Furniture for reception, front office and guest rooms, including shared lounge settings."
             },
             {
-              label: "03 / Vinaka Villa (Canggu)",
-              value: "Integrated interior furniture package featuring dining sets, kitchen cabinetry, lounge seating, and bedroom suites."
+              label: "03 / Vinaka Villa",
+              location: "Canggu / Bali",
+              value: "One villa. Four distinct furniture areas: dining area, kitchen, lounge and bedroom."
             },
             {
-              label: "04 / Nasi Lemak Wak Teni (Kuta)",
-              value: "Custom dining tables, solid teak chairs, and tailored banquette seating (Interior design by Bali Best Design)."
+              label: "04 / Nasi Lemak Wak Teni",
+              location: "Discovery Mall / Kuta",
+              value: "Custom restaurant furniture, including dining tables, chairs and banquette seating (Interior design: Bali Best Design)."
             },
             {
-              label: "05 / Goemerot Restaurant (Denpasar)",
-              value: "Custom dining tables and solid teak chairs manufactured for the restaurant space at Trans Studio Mall."
+              label: "05 / Goemerot Restaurant",
+              location: "Trans Studio Mall / Denpasar",
+              value: "Custom dining tables and chairs made for the restaurant area, shown during installation."
             },
             {
-              label: "06 / Boni Beach Restaurant (Lombok)",
-              value: "Made-to-order teak dining tables and chairs engineered for seaside coastal outdoor environments."
+              label: "06 / Boni Beach Restaurant",
+              location: "Selong Belanak / Lombok",
+              value: "Made-to-order teak dining tables and chairs produced for a coastal restaurant environment."
             }
           ]}
           counterFrom={2005}
           counterTo={2026}
           counterSuffix=""
           tone="dark"
-          model={[
-            {
-              ry: 342,
-              rx: -36,
-              radius: 6,
-              scale: 0.65,
-              explode: 0,
-              sm: {
-                y: -0.4
-              }
-            },
-            {
-              ry: 360,
-              rx: -54,
-              radius: 6,
-              scale: 0.65,
-              explode: 0,
-              sm: {
-                y: -0.4
-              }
-            }
-          ]}
           media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-37k4l0t5.jpg"
-          productImageAlt="Bali Best Buy Furniture contents portfolio"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg"
+          productImageAlt="Selected BBBF project showcase preview"
         />
       </div>
 
       <div id="process" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="process">
         <TestimonialAxisCounter
-          script="WORKING TOGETHER"
-          title="Our Step-by-Step Process: From Brief to Installed Furniture"
+          script="A NOTE ON HOW WE WORK"
+          title="From Brief to Installed Furniture"
           items={[
             {
-              name: "Step 01",
-              role: "Share Your Brief",
-              quote: "Send your drawings, floor plans, reference photos, dimensions, and item quantities to our team via email or WhatsApp."
+              name: "01 Share your brief",
+              role: "01 Share your brief",
+              quote: "Drawings, reference photos, dimensions and furniture lists. Project requirements begin with a conversation about dimensions, preferred materials, references and how furniture will be used."
             },
             {
-              name: "Step 02",
-              role: "Refine Specifications",
-              quote: "We collaborate on design details, wood selection (solid teak, rattan), hardware, finishes, cost estimates, and lead times."
+              name: "02 Refine specifications",
+              role: "02 Refine specifications",
+              quote: "Review design direction, materials, quantities and finishes. We collaborate closely to finalize lead times, timber grades, and production quotes."
             },
             {
-              name: "Step 03",
-              role: "Bali Workshop Crafting",
-              quote: "Precision manufacturing at our Kerobokan workshop with strict quality control, structural inspection, and fine hand-finishing."
+              name: "03 Manufacture & check",
+              role: "03 Manufacture & check",
+              quote: "Custom production and attention to quality at the workshop. Skilled craftsman hand-cut, shape, assemble, and inspect every piece in Bali."
             },
             {
-              name: "Step 04",
-              role: "Delivery & Installation",
-              quote: "We manage protective export packaging, domestic or international logistics coordination, and on-site assembly for your project."
+              name: "04 Coordinate delivery",
+              role: "04 Coordinate delivery",
+              quote: "Packaging, delivery and installation as agreed for the project. White-glove handling, protective wrapping, and seamless on-site positioning."
             }
           ]}
-          model={{
-            ry: 380,
-            rx: -15,
-            radius: 7,
-            scale: 0.75,
-            sm: {
-              radius: 9
-            }
-          }}
           media="image"
+        />
+      </div>
+
+      <div id="references" data-webild-section="SelectedReferences" data-webild-section-id="SelectedReferences-1" data-section="references">
+        <SelectedReferences
+          title="SELECTED REFERENCES"
+          script="A wider body of work published in BBBF's official project archive across Bali and international markets."
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg"
+          productImageAlt="Bali Best Buy Furniture selected global references"
         />
       </div>
 
       <div id="faq" data-webild-section="FaqTrackedRows" data-webild-section-id="FaqTrackedRows-1" data-section="faq">
         <FaqTrackedRows
-          title="REFERENCES & FAQ"
-          script="Heritage, Workshops & Global Reach"
+          title="COMPANY & FAQ"
+          script="Heritage, Workshops & Custom Orders"
           items={[
             {
-              question: "Where are BBBF's head office and workshops located?",
-              answer: "Our primary head office, showroom, and workshop are located at Jl. Persada No. 20, Kerobokan, Badung, Bali 80361, Indonesia. We also operate a secondary workshop in Praya Barat, Lombok Tengah to serve projects across Lombok and Eastern Indonesia."
+              question: "What is Bali Best Buy Furniture's design philosophy?",
+              answer: "Furniture belongs to the place. The brief comes first: dimensions, setting, purpose and the people who will use it. We develop made-to-order furniture to respond to those requirements, rather than asking spaces to adapt to standard pieces."
             },
             {
-              question: "Which international and regional reference projects have you completed?",
-              answer: "Our reference portfolio includes Shore Amora Resort (Pererenan), Kong Bali Restaurant (Berawa), Villa Kalush (Seminyak), Villa Meru (Seminyak), Bali Island School (Sanur), Kanva Ubud, Olhuveli Luxury Resort (Maldives), Eden Plage Mala (France), Azur Villas (Australia), Cosmocolor (Germany), and Palem Shop (Singapore)."
+              question: "Where are BBBF's office and workshops located?",
+              answer: "Our main Bali Office & Workshop is located at Jl. Persada No. 20, Kerobokan, Kuta Utara, Badung, Bali 80361, Indonesia. We also operate a dedicated Lombok Workshop at Jalan Raya Selong Belanak, Dusun Tenandon, Desa Penujak, Praya Barat, Lombok Tengah, NTB 83572."
             },
             {
-              question: "What furniture categories do you manufacture?",
-              answer: "Our production covers Dining Chairs, Dining Tables, Lounge Chairs, Bar Stools, Sofas, TV Units, Beds, Bunk Beds, Wardrobes, Kitchen Cabinetry, Bathroom Vanities, Outdoor/Poolside Furniture, Spa Beds, Restaurant & Bar Furniture, Reception Counters, and Architectural Doors & Partitions."
+              question: "Who founded BBBF and when was it established?",
+              answer: "Daniel Tanoni established Bali Best Buy Furniture in 2005 with a focus on customized furniture shaped by the client's ideas and project needs. That made-to-order mindset remains central to our work."
             },
             {
-              question: "How do we request a custom quote or full digital catalogues?",
-              answer: "Contact our team on WhatsApp (+62 811 3090 3088) or email info@balibestbuyfurniture.com with your drawings, dimensions, or furniture list. We will send our complete catalogue directory and a tailored estimate."
+              question: "How do we start a made-to-order project or request catalogues?",
+              answer: "Share your furniture list, drawings, measurements or reference images with our team via WhatsApp (+62 811 3090 3088) or email (info@balibestbuyfurniture.com) to discuss a tailored solution and receive official catalogues."
             }
           ]}
-          model={{
-            rx: -15,
-            ry: 370,
-            radius: 10,
-            scale: 0.8,
-            sm: {
-              radius: 10,
-              scale: 0.95
-            }
-          }}
           media="image"
         />
       </div>
 
       <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
         <ContactAnchorDetails
-          title="DISCUSS YOUR PROJECT"
-          script="Let's Talk About Your Furniture Brief"
-          model={{
-            ry: 380,
-            rx: -15,
-            radius: 6,
-            scale: 0.77
-          }}
+          title="LET'S TALK ABOUT YOUR PROJECT"
+          script="Made for Your Next Project"
           media="image"
           details={[
             {
@@ -291,7 +273,7 @@ export default function HomePage() {
               href: "mailto:info@balibestbuyfurniture.com"
             },
             {
-              label: "Website",
+              label: "Web",
               value: "balibestbuyfurniture.com",
               href: "https://balibestbuyfurniture.com"
             },
@@ -303,8 +285,8 @@ export default function HomePage() {
           ]}
           nameLabel="Your Name"
           emailLabel="Email Address"
-          messageLabel="Project Details / Furniture List & Measurements"
-          submitText="Send Brief / Inquiry"
+          messageLabel="Share your furniture list, drawings, measurements or reference images"
+          submitText="Submit Project Brief"
           successText="Thank you. The BBBF team will review your brief and respond promptly."
           sendingText="Sending inquiry..."
           errorText="Message could not be sent. Please try again."

@@ -34,7 +34,7 @@ export default function FounderSection(props: React.ComponentProps<typeof AboutB
         },
       ]}
       media="image"
-      productImageSrc="https://img.b2bpic.net/free-photo/male-wood-worker-his-shop-working-with-tools-equipment_23-2150861596.jpg"
+      productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
       productImageAlt="Daniel Tanoni, Founder & Master Director of Bali Best Buy Furniture"
       {...props}
     />

@@ -53,7 +53,7 @@ const AboutBigTypeStack = ({
   ],
   model,
   media = "image",
-  productImageSrc = "https://img.b2bpic.net/free-photo/artisan-doing-woodcutting_23-2150600746.jpg",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
   productImageAlt = "Daniel Tanoni, Founder & Master Director of Bali Best Buy Furniture",
   ariaLabel,
   className,
