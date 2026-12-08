@@ -25,38 +25,38 @@ export default function HomePage() {
         <HeroWordmarkDial
           title="BALI BEST BUY"
           modelPose={{ rx: -15, ry: 45, radius: 7.5, scale: 0.95 }}
-          colorLabel="MADE TO ORDER"
+          colorLabel="MADE TO ORDER SINCE 2005"
           items={[
             {
-              name: "Solid Teak & Custom Furniture"
+              name: "Bespoke Made-to-Order Teak Furniture & Custom Joinery for Villas, Resorts & Restaurants"
             }
           ]}
           modelLabel="EST. BALI"
           model="2005"
           introDelay={2.6}
           media="model"
-          productImageAlt="Bali Best Buy Furniture custom design"
+          productImageAlt="Bali Best Buy Furniture custom made to order design"
         />
       </div>
 
       <div id="about" data-webild-section="AboutBigTypeStack" data-webild-section-id="AboutBigTypeStack-1" data-section="about">
         <AboutBigTypeStack
-          title="MADE TO ORDER"
+          title="OUR APPROACH"
           lines={[
-            "FURNITURE",
-            "BELONGS TO",
-            "THE PLACE",
-            "SINCE 2005"
+            "BRIEF FIRST",
+            "CUSTOM TEAK",
+            "BALI WORKSHOP",
+            "EST. 2005"
           ]}
-          script="A Bali Business · A Custom Approach"
+          script="Made to Order Since 2005 · Kerobokan, Bali"
           items={[
             {
               title: "Founded by Daniel Tanoni",
-              description: "Established in 2005 in Kerobokan, Bali, specializing in bespoke made-to-order furniture shaped by client ideas and project requirements."
+              description: "Established in 2005 in Kerobokan, Bali, specializing in bespoke made-to-order teak furniture, custom joinery, and tailored interior solutions driven by client brief and project requirements."
             },
             {
-              title: "Furniture Belongs to the Place",
-              description: "The brief comes first: dimensions, setting, purpose and people. We develop custom pieces to respond to those requirements, rather than asking spaces to adapt to standard items."
+              title: "Furniture Belongs to the Space",
+              description: "Every project starts with the brief—dimensions, layout, spatial purpose, and architectural style. We design and craft custom furniture to respond directly to those needs rather than asking spaces to adapt to standard mass-produced items."
             }
           ]}
           model={{
@@ -71,38 +71,38 @@ export default function HomePage() {
 
       <div id="capabilities" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="capabilities">
         <ProductPartsLedger
-          label="BBBF"
-          title="WHAT WE DO"
-          script="Built around the brief · Villas, Resorts, Restaurants & Cabinetry"
+          label="BBBF CAPABILITIES"
+          title="OUR CAPABILITIES"
+          script="Tailored Craftsmanship for Villas, Resorts, Restaurants & Cabinetry"
           items={[
             {
               title: "Villas & Private Homes",
-              type: "Dining, Living, Bedroom, Storage",
+              type: "Dining, Living, Bedroom, Storage & Custom Vanities",
               value: "Made to Order"
             },
             {
               title: "Resorts & Hospitality",
-              type: "Guest rooms, Reception, Lounges, Poolside",
+              type: "Guest Suites, Lobby Seating, Reception & Lounges",
               value: "Made to Order"
             },
             {
               title: "Restaurants & Cafes",
-              type: "Tables, Chairs, Benches, Guest-facing",
+              type: "Dining Tables, Solid Teak Chairs, Banquettes & Bars",
               value: "Made to Order"
             },
             {
               title: "Custom Cabinetry",
-              type: "Kitchens, Storage, Built-in Joinery",
+              type: "Kitchen Cabinets, Wardrobes & Architectural Joinery",
               value: "Made to Order"
             },
             {
               title: "Outdoor & Poolside",
-              type: "Daybeds, Loungers, Outdoor Dining Sets",
-              value: "Teak & Rattan"
+              type: "Daybeds, Sun Loungers & Weatherproof Teak Sets",
+              value: "Solid Teak & Rattan"
             },
             {
               title: "Spa & Wellness",
-              type: "Massage Beds & Specialist Furniture",
+              type: "Massage Beds & Specialist Wellness Furniture",
               value: "Custom Teak"
             }
           ]}
@@ -121,31 +121,31 @@ export default function HomePage() {
         <MetricsMechanicalHeart
           titleMuted="SELECTED"
           title="PROJECTS"
-          script="Six documented hospitality, residential & dining projects"
+          script="Showcase of Hospitality, Dining & Luxury Villa Projects in Bali & Lombok"
           items={[
             {
               label: "01 / Hiliwatu Resort (Ubud)",
-              value: "Made-to-order furniture for guest rooms, lobby seating, cafe settings & poolside."
+              value: "Made-to-order furniture for guest suites, lobby seating, cafe settings, and poolside outdoor lounges."
             },
             {
               label: "02 / Lokale Resort & Villa (Pererenan)",
-              value: "Furniture for reception, front office & shared lounge settings within the resort environment."
+              value: "Custom reception desks, front office joinery, and shared lounge furniture within the resort environment."
             },
             {
               label: "03 / Vinaka Villa (Canggu)",
-              value: "Coordinated dining furniture, kitchen cabinetry, lounge seating, bedroom & storage."
+              value: "Integrated interior furniture package featuring dining sets, kitchen cabinetry, lounge seating, and bedroom suites."
             },
             {
               label: "04 / Nasi Lemak Wak Teni (Kuta)",
-              value: "Custom dining tables, chairs & banquette seating (Interior design by Bali Best Design)."
+              value: "Custom dining tables, solid teak chairs, and tailored banquette seating (Interior design by Bali Best Design)."
             },
             {
               label: "05 / Goemerot Restaurant (Denpasar)",
-              value: "Custom dining tables and chairs made for the restaurant area at Trans Studio Mall."
+              value: "Custom dining tables and solid teak chairs manufactured for the restaurant space at Trans Studio Mall."
             },
             {
               label: "06 / Boni Beach Restaurant (Lombok)",
-              value: "Made-to-order teak dining tables and chairs produced for a coastal restaurant."
+              value: "Made-to-order teak dining tables and chairs engineered for seaside coastal outdoor environments."
             }
           ]}
           counterFrom={2005}
@@ -182,27 +182,28 @@ export default function HomePage() {
 
       <div id="process" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="process">
         <TestimonialAxisCounter
-          script="Working Together · From Brief to Furniture"
+          script="WORKING TOGETHER"
+          title="Our Step-by-Step Process: From Brief to Installed Furniture"
           items={[
             {
-              quote: "01. SHARE YOUR BRIEF — Drawings, reference photos, dimensions and furniture lists.",
               name: "Step 01",
-              role: "Brief & Requirements"
+              role: "Share Your Brief",
+              quote: "Send your drawings, floor plans, reference photos, dimensions, and item quantities to our team via email or WhatsApp."
             },
             {
-              quote: "02. REFINE SPECIFICATIONS — Review design direction, materials, quantities and finishes.",
               name: "Step 02",
-              role: "Materials & Specifications"
+              role: "Refine Specifications",
+              quote: "We collaborate on design details, wood selection (solid teak, rattan), hardware, finishes, cost estimates, and lead times."
             },
             {
-              quote: "03. MANUFACTURE & CHECK — Custom production and attention to quality at our Bali workshop.",
               name: "Step 03",
-              role: "Bali Workshop Craftsmanship"
+              role: "Bali Workshop Crafting",
+              quote: "Precision manufacturing at our Kerobokan workshop with strict quality control, structural inspection, and fine hand-finishing."
             },
             {
-              quote: "04. COORDINATE DELIVERY — Packaging, delivery and installation as agreed for the project.",
               name: "Step 04",
-              role: "Delivery & Installation"
+              role: "Delivery & Installation",
+              quote: "We manage protective export packaging, domestic or international logistics coordination, and on-site assembly for your project."
             }
           ]}
           model={{
@@ -221,23 +222,23 @@ export default function HomePage() {
       <div id="faq" data-webild-section="FaqTrackedRows" data-webild-section-id="FaqTrackedRows-1" data-section="faq">
         <FaqTrackedRows
           title="REFERENCES & FAQ"
-          script="Bali, Lombok & Global Reach"
+          script="Heritage, Workshops & Global Reach"
           items={[
             {
               question: "Where are BBBF's head office and workshops located?",
-              answer: "Our head office, showroom, and primary workshop are located at Jl. Persada No. 20, Kerobokan, Badung, Bali 80361, Indonesia. We also operate a branch workshop in Praya Barat, Lombok Tengah to serve projects across Lombok."
+              answer: "Our primary head office, showroom, and workshop are located at Jl. Persada No. 20, Kerobokan, Badung, Bali 80361, Indonesia. We also operate a secondary workshop in Praya Barat, Lombok Tengah to serve projects across Lombok and Eastern Indonesia."
             },
             {
               question: "Which international and regional reference projects have you completed?",
-              answer: "Our reference archive includes Shore Amora Resort (Pererenan), Kong Bali Restaurant (Berawa), Villa Kalush (Seminyak), Villa Meru (Seminyak), Bali Island School (Sanur), Kanva Ubud, Olhuveli Luxury Resort (Maldives), Eden Plage Mala (France), Azur Villas (Australia), Cosmocolor (Germany), and Palem Shop (Singapore)."
+              answer: "Our reference portfolio includes Shore Amora Resort (Pererenan), Kong Bali Restaurant (Berawa), Villa Kalush (Seminyak), Villa Meru (Seminyak), Bali Island School (Sanur), Kanva Ubud, Olhuveli Luxury Resort (Maldives), Eden Plage Mala (France), Azur Villas (Australia), Cosmocolor (Germany), and Palem Shop (Singapore)."
             },
             {
-              question: "What furniture categories can you produce?",
-              answer: "Our official catalogues cover Dining Chairs, Dining Tables & Sets, Lounge Chairs, Bar Stools, Sofas, TV Units, Beds, Bunk Beds, Wardrobes, Kitchens, Vanities, Outdoor & Poolside, Spa & Massage, Restaurant/Cafe/Bars, Reception & Retail, and Doors & Partitions."
+              question: "What furniture categories do you manufacture?",
+              answer: "Our production covers Dining Chairs, Dining Tables, Lounge Chairs, Bar Stools, Sofas, TV Units, Beds, Bunk Beds, Wardrobes, Kitchen Cabinetry, Bathroom Vanities, Outdoor/Poolside Furniture, Spa Beds, Restaurant & Bar Furniture, Reception Counters, and Architectural Doors & Partitions."
             },
             {
-              question: "How do we request a custom quote or full catalogues?",
-              answer: "Contact our team on WhatsApp (+62 811 3090 3088) or email info@balibestbuyfurniture.com with your drawings, dimensions, or furniture list. We will send our catalogue directory and tailored quotation."
+              question: "How do we request a custom quote or full digital catalogues?",
+              answer: "Contact our team on WhatsApp (+62 811 3090 3088) or email info@balibestbuyfurniture.com with your drawings, dimensions, or furniture list. We will send our complete catalogue directory and a tailored estimate."
             }
           ]}
           model={{
@@ -257,7 +258,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
         <ContactAnchorDetails
           title="DISCUSS YOUR PROJECT"
-          script="Let's Talk About Your Next Furniture Brief"
+          script="Let's Talk About Your Furniture Brief"
           model={{
             ry: 380,
             rx: -15,

@@ -8,6 +8,13 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarHairlineRing
           brand="BALI BEST BUY"
+          links={[
+            { text: "Our Approach", href: "#about" },
+            { text: "Capabilities", href: "#capabilities" },
+            { text: "Selected Projects", href: "#projects" },
+            { text: "Process", href: "#process" },
+            { text: "FAQ", href: "#faq" },
+          ]}
           button={{
             text: "Discuss Your Brief",
             href: "#contact"

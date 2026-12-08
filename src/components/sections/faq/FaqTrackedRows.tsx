@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { Fragment, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -22,88 +22,118 @@ type FaqTrackedRowsProps = {
 
 const FaqTrackedRows = ({
   title = "REFERENCES & FAQ",
-  script = "Bali, Lombok & Global Reach",
+  script = "Heritage, Workshops & Global Reach",
   items = [],
   model,
   media = "image",
   ariaLabel,
   className,
 }: FaqTrackedRowsProps) => {
-  const [open, setOpen] = useState<number | null>(0);
-  const reduce = useReducedMotion();
-  const { ease, base, slow } = useKitMotion();
-  const id = useId();
-  const words = title.split(" ");
+  const reduce = !!useReducedMotion();
+  const kit = useKitMotion();
+  const [open, setOpen] = useState<number[]>([0]);
+  const words = title.split(/\s+/).filter(Boolean);
+
+  const toggle = (index: number) =>
+    setOpen((list) => (list.includes(index) ? list.filter((i) => i !== index) : [...list, index]));
+
+  const rise = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: "1.5rem" },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.4 },
+    transition: { duration: kit.base, ease: kit.ease, delay },
+  });
 
   return (
     <section
       aria-label={ariaLabel ?? title}
       {...modelChapter(media === "model" ? model : undefined)}
-      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
+      className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
     >
-      <div className="relative mx-auto w-[var(--container)]">
-        <div className="kit-glass grid gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:grid-cols-12 lg:gap-[var(--gap)] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
-          <div className="flex flex-col lg:col-span-5">
-            {script && (
-              <div className="flex flex-wrap items-center gap-x-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
-                <span className="text-accent font-semibold">{script}</span>
-              </div>
-            )}
-            <h2 aria-label={title} className="mt-6 max-w-[12em] text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em]">
-              {words.map((word, index) => (
-                <div key={index} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: slow, ease, delay: index * 0.04 }}
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-              ))}
-            </h2>
-          </div>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,5vw,3rem)] lg:grid-cols-12">
+        <div className="flex flex-col gap-[clamp(1rem,1.6vw,1.5rem)] lg:sticky lg:top-[clamp(5rem,8vw,7rem)] lg:col-span-5 lg:self-start">
+          {script && (
+            <motion.p
+              {...rise(0)}
+              className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-tint-2"
+            >
+              {script}
+            </motion.p>
+          )}
 
-          <ul className="self-start border-t border-foreground/15 lg:col-span-7">
-            {items.map((item, index) => {
-              const isOpen = open === index;
-              return (
-                <li key={index} className="border-b border-foreground/15">
+          <h2
+            aria-label={title}
+            className="max-w-[12em] text-balance text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] font-medium"
+          >
+            {words.map((word, index) => (
+              <Fragment key={index}>
+                <motion.div aria-hidden="true" {...rise(index * 0.04)} className="inline-block">
+                  {word}
+                </motion.div>
+                {index < words.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </h2>
+        </div>
+
+        <ul className="border-t border-border lg:col-span-7">
+          {items.map((item, index) => {
+            const isOpen = open.includes(index);
+            return (
+              <motion.li key={index} {...rise(Math.min(index, 8) * 0.05)} className="border-b border-border">
+                <h3 className="m-0">
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    aria-controls={`${id}-${index}`}
-                    onClick={() => setOpen(isOpen ? null : index)}
-                    className="grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-[clamp(0.5rem,1.4vw,1.25rem)] py-[clamp(1.1rem,1.8vw,1.6rem)] text-left outline-none"
+                    aria-controls={`faq-answer-${index}`}
+                    onClick={() => toggle(index)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-[var(--gap)] py-[clamp(1.25rem,2vw,1.6rem)] text-left"
                   >
-                    <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
-                    <h3 className="min-w-0 text-balance text-[length:var(--text-h3)] leading-[1.1] tracking-[-0.03em] font-medium">{item.question}</h3>
-                    <span className="text-xl leading-none text-muted-foreground">{isOpen ? "−" : "+"}</span>
+                    <span className="flex items-center gap-4 min-w-0">
+                      <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">
+                        0{index + 1}
+                      </span>
+                      <span className="min-w-0 text-[length:var(--text-h3)] font-medium leading-[1.3] tracking-[var(--heading-tracking)] text-foreground">
+                        {item.question}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "flex size-7 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-base font-normal leading-none text-foreground transition-transform duration-[var(--dur-fast)]",
+                        isOpen && "rotate-45"
+                      )}
+                    >
+                      +
+                    </span>
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={`${id}-${index}`}
-                        initial={reduce ? false : { height: 0 }}
-                        animate={{ height: "auto" }}
-                        exit={reduce ? undefined : { height: 0 }}
-                        transition={{ duration: base, ease }}
-                        className="overflow-hidden"
+                </h3>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-answer-${index}`}
+                      initial={reduce ? false : { height: 0 }}
+                      animate={{ height: "auto" }}
+                      exit={reduce ? undefined : { height: 0 }}
+                      transition={{ duration: kit.base * 0.6, ease: kit.easeInOut }}
+                      className="overflow-hidden"
+                    >
+                      <motion.p
+                        initial={reduce ? false : { opacity: 0, y: "1rem" }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduce ? undefined : { opacity: 0 }}
+                        transition={{ duration: kit.base, ease: kit.ease, delay: 0.08 }}
+                        className="pb-[clamp(1.25rem,2vw,1.6rem)] pl-10 pr-6 text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground"
                       >
-                        <div className="pb-[clamp(1.1rem,1.8vw,1.6rem)] pl-[calc(2.5rem+clamp(0.5rem,1.4vw,1.25rem))] pr-4">
-                          <p className="text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-                            {item.answer}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                        {item.answer}
+                      </motion.p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

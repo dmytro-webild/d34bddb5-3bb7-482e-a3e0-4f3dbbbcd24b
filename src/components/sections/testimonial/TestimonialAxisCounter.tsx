@@ -1,17 +1,17 @@
-import { useCallback, useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
+import { Fragment, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useKitMotion } from "@/components/kit/kitMotion";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 type Testimonial = { quote: string; name: string; role?: string };
 
 type TestimonialAxisCounterProps = {
   script?: string;
+  title?: string;
   ghost?: string;
   items?: Testimonial[];
   model?: ModelChapter;
@@ -20,97 +20,116 @@ type TestimonialAxisCounterProps = {
   className?: string;
 };
 
+const TINTS = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
+
 const TestimonialAxisCounter = ({
-  script = "Working Together · From Brief to Furniture",
+  script = "WORKING TOGETHER",
+  title = "Our Step-by-Step Process: From Brief to Installed Furniture",
   items = [
-    { quote: "01. SHARE YOUR BRIEF — Drawings, reference photos, dimensions and furniture lists.", name: "Step 01", role: "Brief & Requirements" },
-    { quote: "02. REFINE SPECIFICATIONS — Review design direction, materials, quantities and finishes.", name: "Step 02", role: "Materials & Specifications" },
-    { quote: "03. MANUFACTURE & CHECK — Custom production and attention to quality at our Bali workshop.", name: "Step 03", role: "Bali Workshop Craftsmanship" },
-    { quote: "04. COORDINATE DELIVERY — Packaging, delivery and installation as agreed for the project.", name: "Step 04", role: "Delivery & Installation" },
+    { name: "Step 01", role: "Share Your Brief", quote: "Send your drawings, floor plans, reference photos, dimensions, and item quantities to our team via email or WhatsApp." },
+    { name: "Step 02", role: "Refine Specifications", quote: "We collaborate on design details, wood selection (solid teak, rattan), hardware, finishes, cost estimates, and lead times." },
+    { name: "Step 03", role: "Bali Workshop Crafting", quote: "Precision manufacturing at our Kerobokan workshop with strict quality control, structural inspection, and fine hand-finishing." },
+    { name: "Step 04", role: "Delivery & Installation", quote: "We manage protective export packaging, domestic or international logistics coordination, and on-site assembly for your project." },
   ],
   model,
   media = "image",
   ariaLabel,
   className,
 }: TestimonialAxisCounterProps) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: items.length > 1, duration: 30 });
-  const [current, setCurrent] = useState(0);
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const [active, setActive] = useState(0);
+  const words = title.split(/\s+/).filter(Boolean);
 
-  const sync = useCallback(() => {
-    if (!emblaApi) return;
-    setCurrent(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    sync();
-    emblaApi.on("select", sync).on("reInit", sync);
-    return () => {
-      emblaApi.off("select", sync).off("reInit", sync);
-    };
-  }, [emblaApi, sync]);
+  const rise = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: "1.5rem" },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "0px 0px -10% 0px" },
+    transition: { duration: kit.base, ease: kit.ease, delay },
+  });
 
   return (
     <section
-      aria-label={ariaLabel ?? "Process"}
+      aria-label={ariaLabel ?? title ?? "Process"}
       {...modelChapter(media === "model" ? model : undefined)}
-      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
+      className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
     >
-      <div className="relative mx-auto w-[var(--container)]">
-        <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+        <div className="flex flex-col gap-4 lg:sticky lg:top-[clamp(6rem,9vw,8rem)] lg:col-span-5 lg:self-start">
           {script && (
-            <div className="flex items-center gap-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
-              <span className="text-accent font-semibold">{script}</span>
-            </div>
+            <motion.p
+              {...rise(0)}
+              className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-tint-3"
+            >
+              {script}
+            </motion.p>
+          )}
+          {title && (
+            <h2 className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] font-medium">
+              {words.map((word, i) => (
+                <Fragment key={i}>
+                  <motion.div {...rise(0.05 + i * 0.04)} className="inline-block">
+                    {word}
+                  </motion.div>
+                  {i < words.length - 1 && " "}
+                </Fragment>
+              ))}
+            </h2>
           )}
 
-          <div className="mt-6 flex items-center justify-between border-b border-foreground/15 pb-4">
-            <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">
-              {pad(current + 1)} / {pad(items.length)}
-            </span>
-            {items.length > 1 && (
-              <div className="flex gap-2">
+          <ol className="mt-6 hidden flex-col border-t border-border lg:flex">
+            {items.map((item, index) => (
+              <li key={index} className="border-b border-border">
                 <button
                   type="button"
-                  aria-label="Previous step"
-                  onClick={() => emblaApi?.scrollPrev()}
-                  className="flex size-9 items-center justify-center rounded-full border border-foreground/20 text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+                  aria-current={index === active ? "step" : undefined}
+                  onClick={() => setActive(index)}
+                  className="flex w-full cursor-pointer items-center justify-between py-3 text-left transition-colors duration-[var(--dur-fast)]"
                 >
-                  ←
+                  <span className={cn("font-medium text-[length:var(--text-body)]", index === active ? "text-foreground" : "text-muted-foreground")}>
+                    {item.role || item.name}
+                  </span>
+                  <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">
+                    0{index + 1}
+                  </span>
                 </button>
-                <button
-                  type="button"
-                  aria-label="Next step"
-                  onClick={() => emblaApi?.scrollNext()}
-                  className="flex size-9 items-center justify-center rounded-full border border-foreground/20 text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-                >
-                  →
-                </button>
-              </div>
-            )}
-          </div>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-          <div ref={emblaRef} className="mt-8 cursor-grab overflow-hidden active:cursor-grabbing">
-            <div className="flex touch-pan-y">
-              {items.map((item, index) => (
-                <div key={index} className="flex min-w-0 shrink-0 grow-0 basis-full flex-col">
-                  <blockquote className="text-balance text-[length:var(--text-h2)] leading-[1.1] tracking-[-0.04em]">
-                    <p>{item.quote}</p>
-                  </blockquote>
-                  <div className="mt-6 flex flex-col gap-1">
-                    <span className="font-mono text-[length:var(--text-small)] font-semibold text-accent uppercase">
-                      {item.name}
-                    </span>
-                    {item.role && (
-                      <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">
-                        {item.role}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          {items.map((item, index) => (
+            <motion.div
+              key={index}
+              initial={reduce ? false : { opacity: 0, y: "1.5rem" }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: kit.base, ease: kit.ease, delay: index * 0.08 }}
+              className={cn(
+                "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.5rem,3vw,2.5rem)] text-deep transition-all duration-300",
+                TINTS[index % TINTS.length],
+                index === active ? "ring-2 ring-foreground/20 scale-[1.01]" : "opacity-90"
+              )}
+            >
+              <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] opacity-70 mb-4">
+                <span className="rounded-full border border-current/25 px-3 py-1 font-semibold">
+                  {item.name}
+                </span>
+                <span>STEP 0{index + 1} OF 0{items.length}</span>
+              </div>
+
+              {item.role && (
+                <h3 className="text-[length:var(--text-h2)] font-medium leading-[1.1] tracking-[var(--heading-tracking)] mb-3">
+                  {item.role}
+                </h3>
+              )}
+
+              <p className="text-[length:var(--text-body-lg)] leading-[1.45] opacity-85">
+                {item.quote}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

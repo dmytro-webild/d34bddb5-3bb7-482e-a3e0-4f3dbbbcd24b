@@ -1,13 +1,18 @@
-import { motion, useReducedMotion } from "motion/react";
+import { Fragment, useRef } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
-import Media from "@/components/kit/Media";
+import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Part = { title: string; type?: string; value?: string };
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+const TINTS = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
+
+type Part = { title: string; type?: string; value?: string; imageSrc?: string; imageAlt?: string };
 
 type ProductPartsLedgerProps = {
   label?: string;
@@ -21,10 +26,102 @@ type ProductPartsLedgerProps = {
   className?: string;
 };
 
+type CardProps = {
+  item: Part;
+  index: number;
+  last: boolean;
+  reduce: boolean;
+  fallbackImageSrc?: string;
+  fallbackImageAlt?: string;
+};
+
+const CapabilityCard = ({ item, index, last, reduce, fallbackImageSrc, fallbackImageAlt }: CardProps) => {
+  const kit = useKitMotion();
+  const sentinel = useRef<HTMLLIElement>(null);
+  const liRef = useRef<HTMLLIElement>(null);
+  const inView = useInView(liRef, { once: true, amount: 0.2 });
+  const { scrollYProgress } = useScroll({ target: sentinel, offset: ["start end", "start start"] });
+  const active = !reduce && !last;
+  const scale = useTransform(scrollYProgress, (v) => (active ? 1 - clamp01(v) * 0.05 : 1));
+  const dim = useTransform(scrollYProgress, (v) => (active ? clamp01(v) * 0.12 : 0));
+  const blur = {
+    hidden: { opacity: 0, y: "1.5rem" },
+    shown: (delay: number) => ({ opacity: 1, y: 0, transition: { duration: kit.base, ease: kit.ease, delay } }),
+  };
+  const step = Math.min(index, 6);
+  const imageSrc = item.imageSrc || fallbackImageSrc;
+  const imageAlt = item.imageAlt || fallbackImageAlt || item.title;
+
+  return (
+    <>
+      <motion.li
+        ref={liRef}
+        initial={reduce ? "shown" : "hidden"}
+        animate={reduce || inView ? "shown" : "hidden"}
+        style={reduce ? undefined : { top: `calc(clamp(4.5rem, 3.4rem + 3vw, 6.5rem) + ${step} * clamp(0.5rem, 0.3rem + 0.6vw, 1rem))` }}
+        className={cn("relative", !reduce && "sticky", index > 0 && "mt-[clamp(1rem,2vw,1.5rem)]")}
+      >
+        <motion.div
+          style={{ scale }}
+          className={cn("relative origin-top overflow-hidden rounded-[var(--radius-card)] text-deep", TINTS[index % TINTS.length])}
+        >
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-[var(--gap)] gap-y-[clamp(1.5rem,3vw,2.5rem)] p-[clamp(1.25rem,2.6vw,2.5rem)] lg:min-h-[clamp(18rem,24vw,22rem)] lg:grid-cols-12">
+            <motion.p
+              aria-hidden="true"
+              variants={blur}
+              custom={0.05}
+              className="col-start-1 row-start-1 whitespace-nowrap font-mono text-[length:var(--text-small)] font-medium leading-none tabular-nums opacity-70 lg:col-span-7"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </motion.p>
+            {imageSrc && (
+              <div className="col-start-2 row-start-1 aspect-[3/4] w-[clamp(5rem,22vw,7rem)] overflow-hidden rounded-t-full rounded-b-[var(--radius-image)] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[clamp(14rem,20vw,18rem)] lg:w-full">
+                <div className="relative h-full w-full overflow-hidden">
+                  <MotionMedia
+                    src={imageSrc}
+                    alt={imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    variants={{ hidden: { scale: 1.12 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-span-2 row-start-2 flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.25rem)] self-end lg:col-span-7 lg:row-start-2">
+              <motion.h3
+                variants={blur}
+                custom={0.1}
+                className="max-w-[16em] text-balance text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium"
+              >
+                {item.title}
+              </motion.h3>
+              {item.type && (
+                <motion.p variants={blur} custom={0.18} className="max-w-[40ch] text-[length:var(--text-body-lg)] leading-[1.4] opacity-85">
+                  {item.type}
+                </motion.p>
+              )}
+              {item.value && (
+                <motion.div variants={blur} custom={0.24}>
+                  <span className="whitespace-nowrap rounded-full border border-current/25 px-3 py-[0.45rem] font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[var(--label-tracking)]">
+                    {item.value}
+                  </span>
+                </motion.div>
+              )}
+            </div>
+          </div>
+          <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
+        </motion.div>
+      </motion.li>
+      <li ref={sentinel} aria-hidden="true" className="h-0 list-none" />
+    </>
+  );
+};
+
 const ProductPartsLedger = ({
-  label = "BBBF",
-  title = "WHAT WE DO",
-  script = "Built around the brief · Villas, Resorts, Restaurants & Cabinetry",
+  label = "BBBF CAPABILITIES",
+  title = "OUR CAPABILITIES",
+  script = "Tailored Craftsmanship for Villas, Resorts, Restaurants & Cabinetry",
   items = [],
   model,
   media = "image",
@@ -32,90 +129,78 @@ const ProductPartsLedger = ({
   productImageAlt = "Vinaka Villa Canggu outdoor dining set by Bali Best Buy Furniture",
   className,
 }: ProductPartsLedgerProps) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  const words = title.trim().split(/\s+/);
+  const reduce = !!useReducedMotion();
+  const kit = useKitMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const words = title.split(/\s+/).filter(Boolean);
 
   return (
     <section
+      ref={sectionRef}
       aria-label={`${label} ${title}`}
       {...modelChapter(media === "model" ? model : undefined)}
-      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
+      data-scene
+      className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
     >
-      <div className="relative mx-auto w-[var(--container)]">
-        <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
-            <span className="text-accent font-semibold">{label}</span>
-            {script && <span className="text-muted-foreground">{script}</span>}
+      <div className="mx-auto w-[var(--container)]">
+        <div className="mb-[clamp(2.5rem,5vw,4rem)] flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-2">
+            {label && (
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-2">
+                <span className="size-2 rounded-full bg-tint-3" />
+                <span>{label}</span>
+              </p>
+            )}
+            <motion.h2
+              aria-label={title}
+              initial={reduce ? "shown" : "hidden"}
+              whileInView="shown"
+              viewport={{ once: true, amount: 0.5 }}
+              className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] font-medium"
+            >
+              {words.map((word, index) => (
+                <Fragment key={index}>
+                  <motion.div
+                    aria-hidden="true"
+                    variants={{
+                      hidden: { opacity: 0, y: kit.distance },
+                      shown: { opacity: 1, y: 0, transition: { duration: kit.base, ease: kit.ease, delay: index * 0.04 } },
+                    }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.div>
+                  {index < words.length - 1 ? " " : null}
+                </Fragment>
+              ))}
+            </motion.h2>
           </div>
+          {script && (
+            <p className="max-w-[28ch] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+              {script}
+            </p>
+          )}
+        </div>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8 flex flex-col">
-              <h2 className="text-[length:var(--text-h2)] leading-[1] tracking-[-0.045em] [overflow-wrap:anywhere]">
-                {words.map((word, i) => (
-                  <div key={i} aria-hidden="true" className="mr-[0.24em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
-                    <motion.div
-                      initial={reduce ? false : { y: "110%" }}
-                      whileInView={{ y: "0%" }}
-                      viewport={{ once: true }}
-                      transition={{ duration: slow, ease, delay: i * 0.05 }}
-                    >
-                      {word}
-                    </motion.div>
-                  </div>
-                ))}
-              </h2>
-            </div>
+        {media === "model" && (
+          <div aria-hidden data-model-anchor className="relative mx-auto aspect-[16/9] w-full max-w-[var(--container)] mb-8" />
+        )}
 
-            <div className="lg:col-span-4 relative">
-              {media === "model" ? (
-                <div aria-hidden data-model-anchor className="relative aspect-[16/9] w-full" />
-              ) : (
-                <motion.div
-                  initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: slow, ease, delay: 0.2 }}
-                  className="relative aspect-[16/9] w-full overflow-hidden border border-foreground/15 kit-card"
-                >
-                  <Media
-                    src={productImageSrc}
-                    alt={productImageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-cover"
-                  />
-                </motion.div>
-              )}
-            </div>
-          </div>
-
-          <ul className="mt-8 border-t border-foreground/15">
+        {items.length > 0 && (
+          <ul className="relative list-none p-0">
             {items.map((item, index) => (
-              <motion.li
+              <CapabilityCard
                 key={index}
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow, ease, delay: index * 0.06 }}
-                className="flex flex-col gap-2 border-b border-foreground/15 py-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-[length:var(--text-label)] text-muted-foreground w-6">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-[length:var(--text-h3)] font-medium leading-[1.2] text-foreground">
-                    {item.title}
-                  </h3>
-                </div>
-                <div className="flex items-center gap-4 pl-10 sm:pl-0 font-mono text-[length:var(--text-small)]">
-                  {item.type && <span className="text-muted-foreground">{item.type}</span>}
-                  {item.value && <span className="text-accent font-semibold">{item.value}</span>}
-                </div>
-              </motion.li>
+                item={item}
+                index={index}
+                last={index === items.length - 1}
+                reduce={reduce}
+                fallbackImageSrc={productImageSrc}
+                fallbackImageAlt={productImageAlt}
+              />
             ))}
           </ul>
-        </div>
+        )}
       </div>
     </section>
   );
