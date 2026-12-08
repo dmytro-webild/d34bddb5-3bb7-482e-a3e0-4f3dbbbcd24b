@@ -1,3 +1,4 @@
+import { Fragment, useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -29,7 +30,7 @@ type ContactAnchorDetailsProps = {
 
 const ContactAnchorDetails = ({
   title = "DISCUSS YOUR PROJECT",
-  script = "Let's Talk About Your Next Furniture Brief",
+  script = "Let's Talk About Your Furniture Brief",
   details = [
     { label: "Bali Office & Workshop", value: "Jl. Persada No. 20, Kerobokan, Kuta Utara, Badung, Bali 80361, Indonesia" },
     { label: "Lombok Workshop", value: "Jalan Raya Selong Belanak, Dusun Tenandon, Desa Penujak, Praya Barat, Lombok Tengah, NTB 83572" },
@@ -51,97 +52,125 @@ const ContactAnchorDetails = ({
   ariaLabel,
   className,
 }: ContactAnchorDetailsProps) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
   const form = useSiteForm((fields) => onSubmit?.({ name: fields.name ?? "", email: fields.email ?? "", message: fields.message ?? "" }));
-  const words = title.split(" ");
+  const uid = useId();
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const words = title.split(/\s+/).filter(Boolean);
 
-  const field = "w-full border-0 border-b border-foreground/20 bg-transparent py-2 text-[length:var(--text-small)] leading-[1.4] text-foreground outline-none transition-colors duration-300 placeholder:text-foreground/30 focus:border-foreground";
+  const hidden = { opacity: 0, y: kit.distance };
+  const shown = { opacity: 1, y: 0 };
+
+  const inputClass = "w-full rounded-[var(--radius)] border border-border bg-card px-4 py-3 text-[length:var(--text-body)] leading-[1.3] text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-foreground";
+  const labelClass = "text-[length:var(--text-small)] font-medium leading-[1.2] text-muted-foreground flex flex-col gap-1.5";
 
   return (
     <section
       aria-label={ariaLabel ?? title}
       {...modelChapter(media === "model" ? model : undefined)}
-      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
+      className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
     >
-      <div className="relative mx-auto w-[var(--container)]">
-        <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
+      <div className="mx-auto w-[var(--container)]">
+        <div className="mb-[clamp(2.5rem,4vw,3.5rem)] flex flex-col gap-3">
           {script && (
-            <div className="flex flex-wrap items-center gap-x-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
-              <span className="text-accent font-semibold">{script}</span>
-            </div>
+            <motion.p
+              initial={reduce ? false : hidden}
+              whileInView={shown}
+              viewport={{ once: true }}
+              transition={{ duration: kit.base, ease: kit.ease }}
+              className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-tint-1"
+            >
+              {script}
+            </motion.p>
           )}
 
-          <h2 aria-label={title} className="mt-6 text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em] [overflow-wrap:anywhere]">
-            {words.map((word, index) => (
-              <div key={index} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
+          <h2 aria-label={title} className="max-w-[12em] text-balance text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] font-medium">
+            {words.map((word, i) => (
+              <Fragment key={i}>
                 <motion.div
-                  initial={reduce ? false : { y: "110%" }}
-                  whileInView={{ y: "0%" }}
+                  aria-hidden="true"
+                  initial={reduce ? false : hidden}
+                  whileInView={shown}
                   viewport={{ once: true }}
-                  transition={{ duration: slow, ease, delay: index * 0.04 }}
+                  transition={{ duration: kit.base, ease: kit.ease, delay: i * 0.04 }}
+                  className="inline-block"
                 >
                   {word}
                 </motion.div>
-              </div>
+                {i < words.length - 1 ? " " : null}
+              </Fragment>
             ))}
           </h2>
+        </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5 grid gap-4">
-              {details.map((item, index) => (
-                <div key={index} className="kit-card flex flex-col p-4 border border-foreground/10">
-                  <span className="font-mono text-[length:var(--text-label)] font-semibold uppercase text-accent mb-1">
-                    {item.label}
-                  </span>
-                  {item.href ? (
-                    <a href={item.href} className="text-[length:var(--text-small)] leading-[1.4] text-foreground hover:underline">
-                      {item.value}
-                    </a>
-                  ) : (
-                    <span className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
-                      {item.value}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
+        {media === "model" && (
+          <div aria-hidden data-model-anchor className="relative mx-auto aspect-[16/9] w-full max-w-[var(--container)] mb-8" />
+        )}
 
-            <div className="lg:col-span-7">
-              <form onSubmit={form.onSubmit} className="flex flex-col gap-6 kit-card p-6 border border-foreground/10">
-                {form.honeypot}
-                <label className="flex flex-col">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">
-                    {nameLabel} *
+        <div className="grid grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-12">
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            {details.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={reduce ? false : hidden}
+                whileInView={shown}
+                viewport={{ once: true }}
+                transition={{ duration: kit.base, ease: kit.ease, delay: index * 0.06 }}
+                className="kit-card flex flex-col p-5 border border-border"
+              >
+                <span className="font-mono text-[length:var(--text-label)] font-medium uppercase text-muted-foreground mb-1">
+                  {item.label}
+                </span>
+                {item.href ? (
+                  <a href={item.href} className="text-[length:var(--text-body-lg)] font-medium leading-[1.3] text-foreground hover:underline">
+                    {item.value}
+                  </a>
+                ) : (
+                  <span className="text-[length:var(--text-body)] leading-[1.4] text-foreground">
+                    {item.value}
                   </span>
-                  <input name="name" type="text" required autoComplete="name" className={field} />
-                </label>
-                <label className="flex flex-col">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">
-                    {emailLabel} *
-                  </span>
-                  <input name="email" type="email" required autoComplete="email" className={field} />
-                </label>
-                <label className="flex flex-col">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">
-                    {messageLabel} *
-                  </span>
-                  <textarea name="message" rows={4} required className={cn(field, "resize-none")} />
-                </label>
-                <div className="mt-2 min-h-[2.5rem]">
-                  {form.sent ? (
-                    <p role="status" className="font-mono text-[length:var(--text-small)] text-accent font-semibold">
-                      {successText}
-                    </p>
-                  ) : (
-                    <button type="submit" disabled={form.sending} aria-live="polite" className="btn-primary">
-                      <span className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</span>
-                    </button>
-                  )}
-                </div>
-              </form>
-            </div>
+                )}
+              </motion.div>
+            ))}
           </div>
+
+          <motion.div
+            initial={reduce ? false : hidden}
+            whileInView={shown}
+            viewport={{ once: true }}
+            transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
+            className="lg:col-span-7"
+          >
+            <form onSubmit={form.onSubmit} className="kit-card flex flex-col gap-5 p-[clamp(1.5rem,3vw,2.5rem)] border border-border">
+              {form.honeypot}
+              <label className={labelClass}>
+                <span>{nameLabel} *</span>
+                <input id={`${uid}-name`} name="name" type="text" required autoComplete="name" className={inputClass} />
+              </label>
+
+              <label className={labelClass}>
+                <span>{emailLabel} *</span>
+                <input id={`${uid}-email`} name="email" type="email" required autoComplete="email" className={inputClass} />
+              </label>
+
+              <label className={labelClass}>
+                <span>{messageLabel} *</span>
+                <textarea id={`${uid}-message`} name="message" rows={4} required className={cn(inputClass, "resize-none")} />
+              </label>
+
+              <div className="mt-2 min-h-[2.75rem]">
+                {form.sent ? (
+                  <p role="status" className="font-mono text-[length:var(--text-body)] font-medium text-foreground">
+                    {successText}
+                  </p>
+                ) : (
+                  <button type="submit" disabled={form.sending} aria-live="polite" className="btn-primary w-full">
+                    <span className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</span>
+                  </button>
+                )}
+              </div>
+            </form>
+          </motion.div>
         </div>
       </div>
     </section>
