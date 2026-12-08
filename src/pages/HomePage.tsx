@@ -15,7 +15,7 @@ export default function HomePage() {
       <ScrollToneBackdrop />
 
       <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/chair-shell/model.6eabacb60664.glb"
+        src="https://img.b2bpic.net/free-photo/wooden-table-with-metal-legs-with-wooden-wall_181624-29981.jpg"
         scale={1.2}
       />
 
