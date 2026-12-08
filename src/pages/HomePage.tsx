@@ -84,45 +84,31 @@ export default function HomePage() {
           items={[
             {
               title: "Villas & Private Homes",
-              type: "Dining, living, bedroom and storage pieces.",
+              type: "Dining, living, bedroom and storage pieces",
               value: "Made to Order",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
-              imageAlt: "Made-to-order dining and living furniture for private villas"
+              imageAlt: "Dining, living, bedroom and storage pieces for private villas"
             },
             {
               title: "Resorts & Hospitality",
-              type: "Guest rooms, reception, lounges and poolside furniture.",
+              type: "Guest rooms, reception, lounges and poolside furniture",
               value: "Made to Order",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
-              imageAlt: "Resort lobby and guest room custom teak furniture"
+              imageAlt: "Guest rooms, reception, lounges and poolside furniture for resorts"
             },
             {
               title: "Restaurants & Cafes",
-              type: "Tables, chairs, benches and guest-facing furniture.",
+              type: "Tables, chairs, benches and guest-facing furniture",
               value: "Made to Order",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
-              imageAlt: "Restaurant dining tables and solid teak chairs"
+              imageAlt: "Tables, chairs, benches and guest-facing furniture for restaurants and cafes"
             },
             {
               title: "Custom Cabinetry",
-              type: "Kitchens, storage and built-in furniture.",
+              type: "Kitchens, storage and built-in furniture",
               value: "Made to Order",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
-              imageAlt: "Custom fitted kitchen cabinetry and architectural joinery"
-            },
-            {
-              title: "Outdoor & Poolside",
-              type: "Daybeds, loungers and outdoor furniture sets.",
-              value: "Solid Teak",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
-              imageAlt: "Weatherproof teak outdoor pool loungers and dining sets"
-            },
-            {
-              title: "Spa & Wellness",
-              type: "Massage beds and specialist furniture.",
-              value: "Custom Teak",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
-              imageAlt: "Specialist teak massage beds and wellness furniture"
+              imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
             }
           ]}
           model={{
