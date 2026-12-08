@@ -7,9 +7,9 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="crosshair" data-card="plain" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarHairlineRing
-          brand="Bali Best Buy"
+          brand="BALI BEST BUY"
           button={{
-            text: "Kontaktujte nás",
+            text: "Discuss Your Brief",
             href: "#contact"
           }}
         />
@@ -24,69 +24,69 @@ export default function Layout() {
           fit
           columns={[
             {
-              title: "Kolekce",
+              title: "What We Do",
               links: [
                 {
-                  text: "Příběh dřeva",
-                  href: "#editions"
+                  text: "Villas & Private Homes",
+                  href: "#capabilities"
                 },
                 {
-                  text: "Přehled nábytku",
-                  href: "#parts"
+                  text: "Resorts & Hospitality",
+                  href: "#capabilities"
                 },
                 {
-                  text: "Ověřená čísla",
-                  href: "#metrics"
+                  text: "Restaurants & Cafes",
+                  href: "#capabilities"
+                },
+                {
+                  text: "Custom Cabinetry",
+                  href: "#capabilities"
                 }
               ]
             },
             {
-              title: "Informace",
+              title: "Workshops & Presence",
               links: [
                 {
-                  text: "Hodnocení zákazníků",
-                  href: "#testimonials"
-                },
-                {
-                  text: "Časté dotazy",
-                  href: "#faq"
-                },
-                {
-                  text: "Kontaktujte nás",
+                  text: "Kerobokan, Badung, Bali",
                   href: "#contact"
+                },
+                {
+                  text: "Praya Barat, Lombok Tengah",
+                  href: "#contact"
+                },
+                {
+                  text: "Showroom & Manufacturing",
+                  href: "#about"
                 }
               ]
             },
             {
-              title: "Kontakt",
+              title: "Contact",
               links: [
+                {
+                  text: "WhatsApp: +62 811 3090 3088",
+                  href: "https://wa.me/6281130903088"
+                },
                 {
                   text: "info@balibestbuyfurniture.com",
                   href: "mailto:info@balibestbuyfurniture.com"
                 },
                 {
-                  text: "+420777123456",
-                  href: "tel:+420777123456"
-                },
-                {
-                  text: "Světova 524/12, Praha 8",
-                  href: "#contact"
+                  text: "@balibestbuy_furniture",
+                  href: "https://instagram.com/balibestbuy_furniture"
                 }
               ]
             }
           ]}
           bottomLinks={[
             {
-              text: "© 2026 Bali Best Buy",
+              text: "© 2026 Bali Best Buy Furniture (BBBF)",
               href: "#hero"
             },
             {
-              text: "Ochrana osobních údajů",
-              href: "#"
-            },
-            {
-              text: "Obchodní podmínky",
-              href: "#"
+              text: "Made to Order · Est. 2005 · Bali & Lombok",
+              href: "#hero"
             }
           ]}
         />

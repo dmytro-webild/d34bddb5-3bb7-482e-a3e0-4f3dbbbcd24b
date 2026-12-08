@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { useFitWidth } from "@/components/kit/useFitWidth";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useKitMotion } from "@/components/kit/kitMotion";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
-import WatchProductPhoto from "@/components/kit/WatchProductPhoto";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -25,50 +25,30 @@ type HeroWordmarkDialProps = {
   className?: string;
 };
 
-const EXPO = [0.19, 1, 0.22, 1] as const;
-const CUBIC = [0.215, 0.61, 0.355, 1] as const;
-const C = 350;
-const R = 345;
-const WEDGES = [315, 0, 135, 180];
-const ARC_OPACITY = [0.3, 1, 0.15, 0.4];
-const AXES = [0, 45, 315];
-
-const point = (deg: number, r = R) => {
-  const a = (deg * Math.PI) / 180;
-  return `${(C + r * Math.sin(a)).toFixed(2)} ${(C - r * Math.cos(a)).toFixed(2)}`;
-};
-const arc = (from: number) => `M${point(from)} A${R} ${R} 0 0 1 ${point(from + 45)}`;
-const wedge = (from: number) => `M${C} ${C} L${point(from)} A${R} ${R} 0 0 1 ${point(from + 45)} Z`;
-
 const HeroWordmarkDial = ({
-  title = "FS 60P",
+  title = "BALI BEST BUY",
   modelPose = {},
-  colorLabel = "Color",
-  items = [{ name: "Silver Steel" }, { name: "Deep black" }, { name: "Pure Gold" }, { name: "Rose Gold" }],
-  modelLabel = "Model",
-  model = "146GR",
+  colorLabel = "MADE TO ORDER",
+  items = [{ name: "Solid Teak & Custom Furniture" }],
+  modelLabel = "EST. BALI",
+  model = "2005",
   introDelay = 0,
   media = "model",
-  productImageSrc = "https://images.pexels.com/photos/5895627/pexels-photo-5895627.jpeg?auto=compress&w=1200",
-  productImageAlt = "Black dial watch beside watchmaker's tools",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
+  productImageAlt = "Bali Best Buy Furniture custom design",
   ariaLabel,
   className,
 }: HeroWordmarkDialProps) => {
   const reduce = useReducedMotion();
+  const { ease, slow } = useKitMotion();
   const [go, setGo] = useState(introDelay <= 0);
-  const [left, ...rest] = title.trim().split(/\s+/);
-  const right = rest.join(" ");
-  const words = right ? [left, right] : [left];
-  const d = 0;
-  const show = <T,>(value: T) => (go ? value : undefined);
-  const wordmark = useRef<HTMLHeadingElement>(null);
-  const wordmarkRow = useRef<HTMLDivElement>(null);
-  useFitWidth(wordmark, wordmarkRow, title);
+  const words = title.trim().split(/\s+/).filter(Boolean);
+  const tag = `${modelLabel} ${model} · ${colorLabel}`;
 
   useEffect(() => {
     if (go) return;
     const start = () => setGo(true);
-    const fallback = window.setTimeout(start, (introDelay + 15) * 1000);
+    const fallback = window.setTimeout(start, (introDelay + 1.5) * 1000);
     window.addEventListener("kit:intro", start);
     return () => {
       window.clearTimeout(fallback);
@@ -80,104 +60,102 @@ const HeroWordmarkDial = ({
     <section
       {...modelChapter(media === "model" ? modelPose : undefined)}
       aria-label={ariaLabel ?? title}
-      className={cn(
-        "relative h-svh min-h-[37.5rem] overflow-hidden text-foreground [--dial:max(31.25rem,min(95vw,95svh))] lg:[--dial:max(31.25rem,min(80vw,80svh))]",
-        className,
-      )}
+      className={cn("relative min-h-svh overflow-x-clip text-foreground flex items-center pt-[5.5rem] pb-[var(--section-space)]", className)}
     >
-      <motion.div
-        initial={reduce ? false : { opacity: 0, scale: 1.5 }}
-        animate={show({ opacity: 1, scale: 1 })}
-        transition={{ duration: 1, ease: CUBIC, delay: d }}
-        className="absolute left-1/2 top-1/2 z-0 -ml-[calc(var(--dial)/2)] -mt-[calc(var(--dial)/2)] size-[var(--dial)]"
-      >
-        <svg viewBox="0 0 700 700" fill="none" className="size-full overflow-visible">
-          <circle cx={C} cy={C} r={R} stroke="currentColor" strokeOpacity="0.1" />
-          {AXES.map((deg) => (
-            <motion.path
-              key={deg}
-              d={`M${point(deg)} L${point(deg + 180)}`}
-              stroke="currentColor"
-              strokeOpacity="0.1"
-              initial={reduce ? false : { pathLength: 0 }}
-              animate={show({ pathLength: 1 })}
-              transition={{ duration: 3, ease: CUBIC, delay: d + 0.2 }}
-            />
-          ))}
-          {items.map((item, i) => {
-            const from = WEDGES[i % WEDGES.length];
-            return (
-              <g key={`${i}-${item.name}`}>
-                {i === 0 && <path d={wedge(from)} fill="currentColor" fillOpacity="0.07" />}
-                <motion.path
-                  d={arc(from)}
-                  stroke="currentColor"
-                  strokeOpacity={ARC_OPACITY[i % ARC_OPACITY.length]}
-                  strokeWidth="3"
-                  initial={reduce ? false : { pathLength: 0 }}
-                  animate={show({ pathLength: 1 })}
-                  transition={{ duration: 0.5, ease: "easeInOut", delay: d + 0.6 + i * 0.1 }}
-                />
-              </g>
-            );
-          })}
-        </svg>
-      </motion.div>
-
-      <h1 ref={wordmark} className="absolute left-0 top-1/2 z-10 flex w-full -translate-y-1/2 items-center justify-center whitespace-nowrap px-[var(--gutter)] text-[length:max(6.25rem,24.3056vw)] leading-[0.8] lg:px-[1.5vw] [[data-model-shape=long]_&]:top-[calc(50%-6rem)] lg:[[data-model-shape=long]_&]:top-1/2">
-        <div className="sr-only">{title}</div>
-        <div ref={wordmarkRow} aria-hidden="true" className="inline-flex gap-x-[0.25em]">
-        {words.map((word, w) => (
-          <div key={w} className="flex">
-            {Array.from(word).map((char, i) => (
-              <div key={i} className="-my-[0.15em] overflow-hidden py-[0.15em]">
-                <motion.div
-                  initial={reduce ? false : { y: "150%" }}
-                  animate={show({ y: "0%" })}
-                  transition={{ duration: 1.2, ease: EXPO, delay: d + 0.15 + (w * 2 + i) * 0.06 }}
-                  className={cn(
-                    "whitespace-pre",
-                    w > 0 && "bg-[linear-gradient(100deg,color-mix(in_srgb,var(--foreground)_72%,var(--background)),var(--foreground)_70%)] bg-clip-text text-transparent",
-                  )}
-                >
-                  {char}
-                </motion.div>
-              </div>
-            ))}
+      <div className="relative mx-auto w-[var(--container)]">
+        <div className="kit-glass relative z-10 flex flex-col p-[1.5rem] lg:p-[clamp(2.5rem,4vw,4rem)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-foreground/15 pb-4 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
+            <motion.div
+              initial={reduce ? false : { opacity: 0 }}
+              animate={go ? { opacity: 1 } : undefined}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="flex items-center gap-2"
+            >
+              <span className="size-2 rounded-full bg-accent" />
+              <span>{tag}</span>
+            </motion.div>
+            <motion.div
+              initial={reduce ? false : { opacity: 0 }}
+              animate={go ? { opacity: 1 } : undefined}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-muted-foreground"
+            >
+              {colorLabel}
+            </motion.div>
           </div>
-        ))}
-        </div>
-      </h1>
 
-      {media === "model" ? (
-        <div
-          data-model-anchor
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[5/8] h-[calc(var(--dial)*0.52)] -translate-x-1/2 -translate-y-1/2 lg:h-[calc(var(--dial)*0.66)] [[data-model-shape=long]_&]:top-[calc(50%+3.25rem)] [[data-model-shape=long]_&]:aspect-[2/1] [[data-model-shape=long]_&]:h-auto [[data-model-shape=long]_&]:w-[88vw] lg:[[data-model-shape=long]_&]:top-1/2 lg:[[data-model-shape=long]_&]:aspect-[5/8] lg:[[data-model-shape=long]_&]:h-[calc(var(--dial)*0.66)] lg:[[data-model-shape=long]_&]:w-auto"
-        />
-      ) : (
-        <WatchProductPhoto
-          imageSrc={productImageSrc}
-          imageAlt={productImageAlt}
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[5/8] h-[calc(var(--dial)*0.52)] w-auto -translate-x-1/2 -translate-y-1/2 rounded-none lg:h-[calc(var(--dial)*0.66)]"
-        />
-      )}
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 flex flex-col">
+              <h1
+                aria-label={title}
+                className="text-balance text-[length:calc(var(--text-h1)*0.95)] font-normal leading-[0.95] tracking-[-0.05em] [overflow-wrap:anywhere]"
+              >
+                {words.map((word, i) => (
+                  <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] last:mr-0">
+                    <motion.div
+                      initial={reduce ? false : { y: "110%" }}
+                      animate={go ? { y: "0%" } : undefined}
+                      transition={{ duration: slow, ease, delay: 0.25 + i * 0.05 }}
+                    >
+                      {word}
+                    </motion.div>
+                  </div>
+                ))}
+              </h1>
 
-      <motion.div
-        initial={reduce ? false : { opacity: 0 }}
-        animate={show({ opacity: 1 })}
-        transition={{ duration: 1, ease: "linear", delay: d + 0.8 }}
-        className="absolute bottom-[1.25rem] left-[var(--gutter)] z-30 flex flex-col lg:bottom-[2rem] lg:flex-row lg:items-end lg:gap-[8.5vw]"
-      >
-        <div className="text-[length:clamp(var(--text-label),0.8333vw,var(--text-small))] leading-[1.3]">
-          <p className="text-foreground/40">{colorLabel}</p>
-          <p className="whitespace-nowrap">{items[0]?.name}</p>
+              {items[0]?.name && (
+                <motion.p
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  animate={go ? { opacity: 1, y: 0 } : undefined}
+                  transition={{ duration: slow, ease, delay: 0.4 }}
+                  className="mt-6 text-balance text-[length:var(--text-body-lg)] leading-[1.35] tracking-[-0.025em] text-muted-foreground"
+                >
+                  {items[0].name}
+                </motion.p>
+              )}
+
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                animate={go ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: slow, ease, delay: 0.5 }}
+                className="mt-8 flex flex-wrap items-center gap-4"
+              >
+                <a href="#capabilities" className="btn-primary">
+                  <span className="btn-label">What We Do</span>
+                </a>
+                <a href="#contact" className="btn-secondary">
+                  <span className="btn-label">Discuss Your Brief</span>
+                </a>
+              </motion.div>
+            </div>
+
+            <div className="lg:col-span-5 relative">
+              {media === "model" ? (
+                <div
+                  data-model-anchor
+                  aria-hidden="true"
+                  className="relative mx-auto aspect-[4/3] w-full max-w-[24rem] lg:max-w-none"
+                />
+              ) : (
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+                  animate={go ? { opacity: 1, scale: 1 } : undefined}
+                  transition={{ duration: slow, ease, delay: 0.3 }}
+                  className="relative aspect-[4/3] w-full overflow-hidden border border-foreground/15 kit-card"
+                >
+                  <Media
+                    src={productImageSrc}
+                    alt={productImageAlt}
+                    loading="eager"
+                    decoding="async"
+                    className="size-full object-cover"
+                  />
+                </motion.div>
+              )}
+            </div>
+          </div>
         </div>
-        <div className="mt-[0.875rem] whitespace-nowrap text-[length:max(2.5rem,4.1667vw)] uppercase leading-[0.8] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] lg:mt-0">
-          <p className="text-foreground/40">{modelLabel}</p>
-          <p>{model}</p>
-        </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

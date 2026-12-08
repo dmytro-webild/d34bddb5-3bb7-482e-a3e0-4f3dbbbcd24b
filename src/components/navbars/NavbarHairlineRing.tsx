@@ -10,30 +10,37 @@ type NavbarHairlineRingProps = {
   button?: Button;
 };
 
-const EASE = [0.19, 1, 0.22, 1] as const;
+const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const NavbarHairlineRing = ({ brand = "FS 60P", logoSrc, button = { text: "Reserve", href: "#contact" } }: NavbarHairlineRingProps) => {
+const NavbarHairlineRing = ({
+  brand = "BALI BEST BUY",
+  logoSrc,
+  button = { text: "Discuss Your Brief", href: "#contact" },
+}: NavbarHairlineRingProps) => {
   const reduce = useReducedMotion();
 
   return (
     <motion.nav
-      aria-label="Main"
-      initial={reduce ? false : { opacity: 0, y: -10 }}
+      aria-label="Main navigation"
+      initial={reduce ? false : { opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
-      className="fixed inset-x-0 top-0 z-50 text-white mix-blend-difference"
+      transition={{ duration: 0.8, ease: EXPO_OUT, delay: 0.1 }}
+      className="fixed inset-x-0 top-0 z-50 py-4 text-foreground"
     >
-      <div className="mx-auto flex h-[4.5rem] w-[var(--container)] items-center justify-between gap-[clamp(1rem,2vw,2rem)] lg:h-[5.5rem]">
-        <a href="#" className="flex min-w-0 shrink items-center">
+      <div className="mx-auto flex h-14 w-[var(--container)] items-center justify-between gap-4 px-5 kit-glass shadow-xs">
+        <a href="#" className="flex min-w-0 items-center gap-2">
           {logoSrc ? (
-            <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.25rem] w-auto max-w-[8rem] object-contain" />
+            <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-5 w-auto object-contain" />
           ) : (
-            <p className="truncate text-[length:var(--text-small)] font-light uppercase leading-none tracking-[0.18em] [font-family:var(--font-heading)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+            <span className="truncate font-mono text-[length:var(--text-small)] font-semibold uppercase tracking-[0.12em]">
+              {brand}
+            </span>
           )}
         </a>
+
         {button && (
-          <a href={button.href} className="btn-link shrink-0 !text-current">
-            <p className="btn-label">{button.text}</p>
+          <a href={button.href} className="btn-primary shrink-0">
+            <span className="btn-label">{button.text}</span>
           </a>
         )}
       </div>

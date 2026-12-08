@@ -27,116 +27,122 @@ type ContactAnchorDetailsProps = {
   className?: string;
 };
 
-const EASE = [0.19, 1, 0.22, 1] as const;
-
 const ContactAnchorDetails = ({
-  title = "Get in Touch",
-  script,
+  title = "DISCUSS YOUR PROJECT",
+  script = "Let's Talk About Your Next Furniture Brief",
   details = [
-    { label: "Address", value: "12 Rue de la Paix, 75002 Paris" },
-    { label: "Email", value: "hello@studio.com", href: "mailto:hello@studio.com" },
-    { label: "Phone", value: "+33 1 23 45 67 89", href: "tel:+33123456789" },
-    { label: "Hours", value: "Mon to Sat, 10:00 to 19:00" },
+    { label: "Bali Office & Workshop", value: "Jl. Persada No. 20, Kerobokan, Kuta Utara, Badung, Bali 80361, Indonesia" },
+    { label: "Lombok Workshop", value: "Jalan Raya Selong Belanak, Dusun Tenandon, Desa Penujak, Praya Barat, Lombok Tengah, NTB 83572" },
+    { label: "WhatsApp", value: "+62 811 3090 3088", href: "https://wa.me/6281130903088" },
+    { label: "Email", value: "info@balibestbuyfurniture.com", href: "mailto:info@balibestbuyfurniture.com" },
+    { label: "Website", value: "balibestbuyfurniture.com", href: "https://balibestbuyfurniture.com" },
+    { label: "Instagram", value: "@balibestbuy_furniture", href: "https://instagram.com/balibestbuy_furniture" },
   ],
-  nameLabel = "Name",
-  emailLabel = "Email",
-  messageLabel = "Message",
-  submitText = "Send message",
-  successText = "Thank you. We will reply within one working day.",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+  nameLabel = "Your Name",
+  emailLabel = "Email Address",
+  messageLabel = "Project Details / Furniture List & Measurements",
+  submitText = "Send Brief / Inquiry",
+  successText = "Thank you. The BBBF team will review your brief and respond promptly.",
+  sendingText = "Sending inquiry...",
+  errorText = "Message could not be sent. Please try again.",
   onSubmit,
   model,
-  media = "model",
+  media = "image",
   ariaLabel,
   className,
 }: ContactAnchorDetailsProps) => {
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
+  const { ease, slow } = useKitMotion();
   const form = useSiteForm((fields) => onSubmit?.({ name: fields.name ?? "", email: fields.email ?? "", message: fields.message ?? "" }));
-  const fade = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 12 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px -10% 0px" },
-    transition: { duration: kit.slow, ease: EASE, delay },
-  });
+  const words = title.split(" ");
 
   const field = "w-full border-0 border-b border-foreground/20 bg-transparent py-2 text-[length:var(--text-small)] leading-[1.4] text-foreground outline-none transition-colors duration-300 placeholder:text-foreground/30 focus:border-foreground";
 
   return (
-    <section aria-label={ariaLabel ?? title} {...modelChapter(media === "model" ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className={cn("mx-auto grid w-[var(--container)]", media === "model" && "gap-[clamp(2.5rem,6vw,4rem)] lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-center lg:gap-[clamp(3rem,6vw,6rem)]")}>
-        <div className={cn("flex flex-col", media !== "model" && "lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_1fr] lg:items-start lg:gap-x-[clamp(3rem,6vw,6rem)]")}>
-          <motion.div {...fade(0)}>
-            <svg aria-hidden="true" width="9" height="9" viewBox="0 0 8 8" fill="none" className="text-foreground">
-              <path fill="currentColor" d="M3.5 0h1v8h-1z" />
-              <path fill="currentColor" d="M8 3.5v1H0v-1z" />
-            </svg>
-          </motion.div>
+    <section
+      aria-label={ariaLabel ?? title}
+      {...modelChapter(media === "model" ? model : undefined)}
+      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
+    >
+      <div className="relative mx-auto w-[var(--container)]">
+        <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
           {script && (
-            <motion.p {...fade(0.05)} className="mt-[clamp(0.75rem,1vw,1rem)] text-[length:var(--text-script)] leading-[0.9] text-accent [font-family:var(--font-accent)]">
-              {script}
-            </motion.p>
+            <div className="flex flex-wrap items-center gap-x-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
+              <span className="text-accent font-semibold">{script}</span>
+            </div>
           )}
-          <motion.h2
-            {...fade(0.05)}
-            className="mt-[clamp(0.875rem,1.1vw,1.25rem)] text-balance bg-[linear-gradient(100deg,color-mix(in_srgb,var(--foreground)_72%,var(--tint-3)),var(--foreground)_70%)] bg-clip-text text-[length:min(var(--text-h2),9vw)] uppercase leading-[1] tracking-[0.05em] text-transparent [overflow-wrap:anywhere]"
-          >
-            {title}
-          </motion.h2>
 
-          <dl className={cn("mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-y-[clamp(1rem,1.4vw,1.25rem)] sm:grid-cols-2 sm:gap-x-[var(--gap)]", media === "model" ? "lg:grid-cols-1" : "lg:col-start-1")}>
-            {details.map((item, index) => (
-              <motion.div key={index} {...fade(0.1 + index * 0.06)} className="min-w-0">
-                <dt className="mb-[0.375rem] text-[length:var(--text-small)] leading-none text-foreground/40">{item.label}</dt>
-                <dd className="text-[length:var(--text-small)] leading-[1.35] [overflow-wrap:anywhere]">
+          <h2 aria-label={title} className="mt-6 text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em] [overflow-wrap:anywhere]">
+            {words.map((word, index) => (
+              <div key={index} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
+                <motion.div
+                  initial={reduce ? false : { y: "110%" }}
+                  whileInView={{ y: "0%" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: slow, ease, delay: index * 0.04 }}
+                >
+                  {word}
+                </motion.div>
+              </div>
+            ))}
+          </h2>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5 grid gap-4">
+              {details.map((item, index) => (
+                <div key={index} className="kit-card flex flex-col p-4 border border-foreground/10">
+                  <span className="font-mono text-[length:var(--text-label)] font-semibold uppercase text-accent mb-1">
+                    {item.label}
+                  </span>
                   {item.href ? (
-                    <a href={item.href} className="underline decoration-foreground/20 underline-offset-4 transition-colors duration-300 hover:decoration-foreground">
+                    <a href={item.href} className="text-[length:var(--text-small)] leading-[1.4] text-foreground hover:underline">
                       {item.value}
                     </a>
                   ) : (
-                    item.value
+                    <span className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
+                      {item.value}
+                    </span>
                   )}
-                </dd>
-              </motion.div>
-            ))}
-          </dl>
-
-          <motion.form {...fade(0.3)} onSubmit={form.onSubmit} className={cn("mt-[clamp(2rem,3.5vw,3rem)] flex flex-col gap-[clamp(1rem,1.4vw,1.25rem)] border-t border-foreground/15 pt-[clamp(1.5rem,2.4vw,2rem)]", media !== "model" && "lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-0")}>
-            {form.honeypot}
-            <label className="flex flex-col">
-              <p className="text-[length:var(--text-small)] leading-none text-foreground/40">{nameLabel}</p>
-              <input name="name" type="text" required autoComplete="name" className={field} />
-            </label>
-            <label className="flex flex-col">
-              <p className="text-[length:var(--text-small)] leading-none text-foreground/40">{emailLabel}</p>
-              <input name="email" type="email" required autoComplete="email" className={field} />
-            </label>
-            <label className="flex flex-col">
-              <p className="text-[length:var(--text-small)] leading-none text-foreground/40">{messageLabel}</p>
-              <textarea name="message" rows={3} required className={cn(field, "resize-none")} />
-            </label>
-            <div className="mt-[0.5rem] min-h-[1.75rem]">
-              {form.sent ? (
-                <p role="status" className="text-[length:var(--text-small)] leading-[1.4] text-foreground/70">
-                  {successText}
-                </p>
-              ) : (
-                <button type="submit" disabled={form.sending} aria-live="polite" className="btn-link">
-                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
-                </button>
-              )}
+                </div>
+              ))}
             </div>
-          </motion.form>
-        </div>
 
-        {media === "model" && (
-        <div aria-hidden="true" className="relative">
-          <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-px bg-foreground/10 lg:block" />
-          <div className="pointer-events-none absolute left-0 top-1/2 hidden h-px w-full bg-foreground/10 lg:block" />
-          <div data-model-anchor className="relative mx-auto aspect-[4/5] w-full max-w-[28rem] lg:aspect-auto lg:h-[min(80svh,44rem)] lg:max-w-none" />
+            <div className="lg:col-span-7">
+              <form onSubmit={form.onSubmit} className="flex flex-col gap-6 kit-card p-6 border border-foreground/10">
+                {form.honeypot}
+                <label className="flex flex-col">
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">
+                    {nameLabel} *
+                  </span>
+                  <input name="name" type="text" required autoComplete="name" className={field} />
+                </label>
+                <label className="flex flex-col">
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">
+                    {emailLabel} *
+                  </span>
+                  <input name="email" type="email" required autoComplete="email" className={field} />
+                </label>
+                <label className="flex flex-col">
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">
+                    {messageLabel} *
+                  </span>
+                  <textarea name="message" rows={4} required className={cn(field, "resize-none")} />
+                </label>
+                <div className="mt-2 min-h-[2.5rem]">
+                  {form.sent ? (
+                    <p role="status" className="font-mono text-[length:var(--text-small)] text-accent font-semibold">
+                      {successText}
+                    </p>
+                  ) : (
+                    <button type="submit" disabled={form.sending} aria-live="polite" className="btn-primary">
+                      <span className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</span>
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
-        )}
       </div>
     </section>
   );

@@ -12,105 +12,98 @@ import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
-
-      />
+      <ScrollToneBackdrop />
 
       <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/chair-shell/model.6eabacb60664.glb"
+        src="https://img.b2bpic.net/free-photo/wooden-table-with-metal-legs-with-wooden-wall_181624-29981.jpg"
         scale={1.2}
       />
 
-      <LoaderRingProgress
-
-      />
+      <LoaderRingProgress />
 
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
-          title="TEAK 01"
-          modelPose={{}}
-          colorLabel="Odstín"
+          title="BALI BEST BUY"
+          modelPose={{ rx: -15, ry: 45, radius: 7.5, scale: 0.95 }}
+          colorLabel="MADE TO ORDER"
           items={[
             {
-              name: "Přírodní týk"
+              name: "Solid Teak & Custom Furniture"
             }
           ]}
-          modelLabel="Kolekce"
-          model="TÝK-001"
+          modelLabel="EST. BALI"
+          model="2005"
           introDelay={2.6}
           media="model"
-          productImageAlt="Stůl z masivního týkového dřeva"
+          productImageAlt="Bali Best Buy Furniture custom design"
         />
       </div>
 
-      <div id="editions" data-webild-section="AboutBigTypeStack" data-webild-section-id="AboutBigTypeStack-1" data-section="editions">
+      <div id="about" data-webild-section="AboutBigTypeStack" data-webild-section-id="AboutBigTypeStack-1" data-section="about">
         <AboutBigTypeStack
-          title="TEAK"
+          title="MADE TO ORDER"
           lines={[
-            "poctivé",
-            "balijské",
-            "týkové",
-            "dřevo"
+            "FURNITURE",
+            "BELONGS TO",
+            "THE PLACE",
+            "SINCE 2005"
           ]}
+          script="A Bali Business · A Custom Approach"
           items={[
             {
-              title: "Certifikovaný masiv",
-              description: "Pracujeme výhradně s pravým týkovým dřevem z udržitelných balijských zdrojů, které odolá času."
+              title: "Founded by Daniel Tanoni",
+              description: "Established in 2005 in Kerobokan, Bali, specializing in bespoke made-to-order furniture shaped by client ideas and project requirements."
             },
             {
-              title: "Tradiční řemeslo",
-              description: "Každý stůl i židle vznikají ručně v malých rodinných dílnách bez průmyslových prostředníků."
+              title: "Furniture Belongs to the Place",
+              description: "The brief comes first: dimensions, setting, purpose and people. We develop custom pieces to respond to those requirements, rather than asking spaces to adapt to standard items."
             }
           ]}
           model={{
             rx: -27,
             ry: 396
           }}
-          media="model"
-          productImageSrc="https://img.b2bpic.net/free-photo/handsome-carpenter-working-with-wood_1157-26127.jpg"
-          productImageAlt="Handsome carpenter working with a wood"
+          media="image"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-14yqqu2v.jpg"
+          productImageAlt="Bali Best Buy Furniture company profile heritage"
         />
       </div>
 
-      <div id="parts" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="parts">
+      <div id="capabilities" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="capabilities">
         <ProductPartsLedger
-          label="Kolekce"
-          title="Masiv"
+          label="BBBF"
+          title="WHAT WE DO"
+          script="Built around the brief · Villas, Resorts, Restaurants & Cabinetry"
           items={[
             {
-              title: "Jídelní židle",
-              type: "Masivní týk",
-              value: "3 490 Kč"
+              title: "Villas & Private Homes",
+              type: "Dining, Living, Bedroom, Storage",
+              value: "Made to Order"
             },
             {
-              title: "Stolky",
-              type: "Masivní týk",
-              value: "6 800 Kč"
+              title: "Resorts & Hospitality",
+              type: "Guest rooms, Reception, Lounges, Poolside",
+              value: "Made to Order"
             },
             {
-              title: "Osvětlení",
-              type: "Ratan",
-              value: "1 890 Kč"
+              title: "Restaurants & Cafes",
+              type: "Tables, Chairs, Benches, Guest-facing",
+              value: "Made to Order"
             },
             {
-              title: "Lavičky",
-              type: "Masivní týk",
-              value: "4 500 Kč"
+              title: "Custom Cabinetry",
+              type: "Kitchens, Storage, Built-in Joinery",
+              value: "Made to Order"
             },
             {
-              title: "Komody",
-              type: "Ruční řezba",
-              value: "11 200 Kč"
+              title: "Outdoor & Poolside",
+              type: "Daybeds, Loungers, Outdoor Dining Sets",
+              value: "Teak & Rattan"
             },
             {
-              title: "Rám postele",
-              type: "Masivní týk",
-              value: "18 900 Kč"
-            },
-            {
-              title: "Policový regál",
-              type: "Masivní týk",
-              value: "5 600 Kč"
+              title: "Spa & Wellness",
+              type: "Massage Beds & Specialist Furniture",
+              value: "Custom Teak"
             }
           ]}
           model={{
@@ -118,29 +111,46 @@ export default function HomePage() {
             ry: 380,
             scale: 0.75
           }}
-          media="model"
-          productImageSrc="https://img.b2bpic.net/free-photo/beautiful-red-rose-vase-drink-wooden-table-rooftop_23-2147891182.jpg"
-          productImageAlt="Beautiful red rose vase and drink on wooden table at rooftop"
+          media="image"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg"
+          productImageAlt="Vinaka Villa Canggu outdoor dining set by Bali Best Buy Furniture"
         />
       </div>
 
-      <div id="metrics" data-webild-section="MetricsMechanicalHeart" data-webild-section-id="MetricsMechanicalHeart-1" data-section="metrics" data-scene>
+      <div id="projects" data-webild-section="MetricsMechanicalHeart" data-webild-section-id="MetricsMechanicalHeart-1" data-section="projects" data-scene>
         <MetricsMechanicalHeart
-          titleMuted="Tradice"
-          title="v detailu"
+          titleMuted="SELECTED"
+          title="PROJECTS"
+          script="Six documented hospitality, residential & dining projects"
           items={[
             {
-              label: "Rodinné dílny",
-              value: "Přímá spolupráce s více než 50 prověřenými řemeslnými dílnami na Bali."
+              label: "01 / Hiliwatu Resort (Ubud)",
+              value: "Made-to-order furniture for guest rooms, lobby seating, cafe settings & poolside."
             },
             {
-              label: "Vybavené domovy",
-              value: "Přes 1500 zařízených interiéru a spokojených zákazníků v ČR a SR."
+              label: "02 / Lokale Resort & Villa (Pererenan)",
+              value: "Furniture for reception, front office & shared lounge settings within the resort environment."
+            },
+            {
+              label: "03 / Vinaka Villa (Canggu)",
+              value: "Coordinated dining furniture, kitchen cabinetry, lounge seating, bedroom & storage."
+            },
+            {
+              label: "04 / Nasi Lemak Wak Teni (Kuta)",
+              value: "Custom dining tables, chairs & banquette seating (Interior design by Bali Best Design)."
+            },
+            {
+              label: "05 / Goemerot Restaurant (Denpasar)",
+              value: "Custom dining tables and chairs made for the restaurant area at Trans Studio Mall."
+            },
+            {
+              label: "06 / Boni Beach Restaurant (Lombok)",
+              value: "Made-to-order teak dining tables and chairs produced for a coastal restaurant."
             }
           ]}
-          counterFrom={0}
-          counterTo={12}
-          counterSuffix="r."
+          counterFrom={2005}
+          counterTo={2026}
+          counterSuffix=""
           tone="dark"
           model={[
             {
@@ -165,38 +175,34 @@ export default function HomePage() {
             }
           ]}
           media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/carpenter-makes-pencil-marks-wood-plank_93675-134741.jpg"
-          productImageAlt="Carpenter makes pencil marks on a wood plank"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-37k4l0t5.jpg"
+          productImageAlt="Bali Best Buy Furniture contents portfolio"
         />
       </div>
 
-      <div id="testimonials" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="testimonials">
+      <div id="process" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="process">
         <TestimonialAxisCounter
+          script="Working Together · From Brief to Furniture"
           items={[
             {
-              quote: "Jídelní stůl z týku je masivní a krasně zpracovaný. Dodání bylo bez problémů.",
-              name: "Klára Marková",
-              role: "Byt v Praze"
+              quote: "01. SHARE YOUR BRIEF — Drawings, reference photos, dimensions and furniture lists.",
+              name: "Step 01",
+              role: "Brief & Requirements"
             },
             {
-              quote: "Konferenční stolek z masivu má úžasnou strukturu dřeva. Přesně to, co jsme hledali.",
-              name: "Jan Veselý",
-              role: "Rodinný dům, Brno"
+              quote: "02. REFINE SPECIFICATIONS — Review design direction, materials, quantities and finishes.",
+              name: "Step 02",
+              role: "Materials & Specifications"
             },
             {
-              quote: "Komoda předčila moje očekávání. Dřevo krásně voní a dílenské zpracování je skvělé.",
-              name: "Veronika Procházková",
-              role: "Novostavba, Plzeň"
+              quote: "03. MANUFACTURE & CHECK — Custom production and attention to quality at our Bali workshop.",
+              name: "Step 03",
+              role: "Bali Workshop Craftsmanship"
             },
             {
-              quote: "Osobitý nábytek s duší. Postel vyrobená na míru je poctivý kus nábytku.",
-              name: "Tomáš Svoboda",
-              role: "Chata v Krkonoších"
-            },
-            {
-              quote: "Ratanová svítidla vytvořila v obývacím pokoji skvělou útulnou atmosféru.",
-              name: "Petra Nováková",
-              role: "Interiér v Olomouci"
+              quote: "04. COORDINATE DELIVERY — Packaging, delivery and installation as agreed for the project.",
+              name: "Step 04",
+              role: "Delivery & Installation"
             }
           ]}
           model={{
@@ -214,27 +220,24 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqTrackedRows" data-webild-section-id="FaqTrackedRows-1" data-section="faq">
         <FaqTrackedRows
-          title="Časté dotazy"
+          title="REFERENCES & FAQ"
+          script="Bali, Lombok & Global Reach"
           items={[
             {
-              question: "Jak pečovat o masivní týkové dřevo?",
-              answer: "Pravidelně utírejte prach jemným vlhkým hadříkem. Pro zachování hřejivého odstínu a ochrany povrchu doporučujeme jednou za rok nanést kvalitní přírodní týkový olej."
+              question: "Where are BBBF's head office and workshops located?",
+              answer: "Our head office, showroom, and primary workshop are located at Jl. Persada No. 20, Kerobokan, Badung, Bali 80361, Indonesia. We also operate a branch workshop in Praya Barat, Lombok Tengah to serve projects across Lombok."
             },
             {
-              question: "Jaká je běžná doba dodání nábytku?",
-              answer: "Kusy skladem doručujeme do 14 dnů po celé České republice. Unikátní nábytek na zakázku vozíme z Bali v pravidelných námořních kontejnerech."
+              question: "Which international and regional reference projects have you completed?",
+              answer: "Our reference archive includes Shore Amora Resort (Pererenan), Kong Bali Restaurant (Berawa), Villa Kalush (Seminyak), Villa Meru (Seminyak), Bali Island School (Sanur), Kanva Ubud, Olhuveli Luxury Resort (Maldives), Eden Plage Mala (France), Azur Villas (Australia), Cosmocolor (Germany), and Palem Shop (Singapore)."
             },
             {
-              question: "Jak funguje případné vrácení zboží?",
-              answer: "Podle zákona máte 14 dnů na vrácení neužívaného zboží bez udání důvodu. Pokud vám rozměr či odstín nevyhovuje, zorganizujeme bezpečný odvoz přímo od vás."
+              question: "What furniture categories can you produce?",
+              answer: "Our official catalogues cover Dining Chairs, Dining Tables & Sets, Lounge Chairs, Bar Stools, Sofas, TV Units, Beds, Bunk Beds, Wardrobes, Kitchens, Vanities, Outdoor & Poolside, Spa & Massage, Restaurant/Cafe/Bars, Reception & Retail, and Doors & Partitions."
             },
             {
-              question: "Kde si můžeme nábytek prohlédnout osobně?",
-              answer: "Navštivte náš showroom na adrese Světova 524/12, Praha 8. Rádi vám ukážeme různé povrchové úpravy i vzorníky masivního týkového dřeva."
-            },
-            {
-              question: "Poskytujete na týkový nábytek záruku?",
-              answer: "Ano, na veškerý nábytek poskytujeme standardní dvouletou záruku. Díky vysoké odolnosti týkového dřeva vám však naše kousky budou sloužit desítky let."
+              question: "How do we request a custom quote or full catalogues?",
+              answer: "Contact our team on WhatsApp (+62 811 3090 3088) or email info@balibestbuyfurniture.com with your drawings, dimensions, or furniture list. We will send our catalogue directory and tailored quotation."
             }
           ]}
           model={{
@@ -253,7 +256,8 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
         <ContactAnchorDetails
-          title="Napište nám"
+          title="DISCUSS YOUR PROJECT"
+          script="Let's Talk About Your Next Furniture Brief"
           model={{
             ry: 380,
             rx: -15,
@@ -263,31 +267,41 @@ export default function HomePage() {
           media="image"
           details={[
             {
-              label: "Adresa",
-              value: "Světova 524/12, 180 00 Praha 8"
+              label: "Bali Office & Workshop",
+              value: "Jl. Persada No. 20, Kerobokan, Kuta Utara, Badung, Bali 80361, Indonesia"
             },
             {
-              label: "E-mail",
+              label: "Lombok Workshop",
+              value: "Jalan Raya Selong Belanak, Dusun Tenandon, Desa Penujak, Praya Barat, Lombok Tengah, NTB 83572"
+            },
+            {
+              label: "WhatsApp",
+              value: "+62 811 3090 3088",
+              href: "https://wa.me/6281130903088"
+            },
+            {
+              label: "Email",
               value: "info@balibestbuyfurniture.com",
               href: "mailto:info@balibestbuyfurniture.com"
             },
             {
-              label: "Telefon",
-              value: "+420777123456",
-              href: "tel:+420777123456"
+              label: "Website",
+              value: "balibestbuyfurniture.com",
+              href: "https://balibestbuyfurniture.com"
             },
             {
-              label: "Otevřeno",
-              value: "Po–Pá: 9:00–17:00"
+              label: "Instagram",
+              value: "@balibestbuy_furniture",
+              href: "https://instagram.com/balibestbuy_furniture"
             }
           ]}
-          nameLabel="Jméno a příjmení"
-          emailLabel="E-mailová adresa"
-          messageLabel="Vaše zpráva"
-          submitText="Odeslat dotaz"
-          successText="Děkujeme za zprávu. Ozveme se vám do jednoho pracovního dne."
-          sendingText="Odesílám..."
-          errorText="Zprávu se nepodařilo odeslat. Zkuste to prosím znovu."
+          nameLabel="Your Name"
+          emailLabel="Email Address"
+          messageLabel="Project Details / Furniture List & Measurements"
+          submitText="Send Brief / Inquiry"
+          successText="Thank you. The BBBF team will review your brief and respond promptly."
+          sendingText="Sending inquiry..."
+          errorText="Message could not be sent. Please try again."
         />
       </div>
     </>
