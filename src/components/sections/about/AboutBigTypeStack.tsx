@@ -33,10 +33,10 @@ const AboutBigTypeStack = ({
   script = "Established 2005 · Kerobokan, Bali",
   lines = ["FOUNDED BY DANIEL TANONI", "BRIEF FIRST", "CUSTOM TEAK", "BALI WORKSHOP"],
   founderName = "Daniel Tanoni",
-  founderRole = "Founder & Master Craftsman",
+  founderRole = "Founder & Master Director",
   founderQuote = "Furniture belongs to the place. The brief comes first — dimensions, setting, purpose, and the people who will use it. We develop made-to-order furniture to respond directly to those requirements.",
-  founderImageSrc = "https://img.b2bpic.net/free-photo/handsome-carpenter-working-with-wood_1157-26112.jpg",
-  founderImageAlt = "Handsome carpenter working with a wood",
+  founderImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796713897275-ezngragf.png",
+  founderImageAlt = "Daniel Tanoni, Founder & Master Director of Bali Best Buy Furniture",
   items = [
     {
       title: "20+ Years of Craftsmanship",
@@ -54,7 +54,7 @@ const AboutBigTypeStack = ({
   model,
   media = "image",
   productImageSrc = "https://img.b2bpic.net/free-photo/artisan-doing-woodcutting_23-2150600746.jpg",
-  productImageAlt = "Artisan doing woodcutting",
+  productImageAlt = "Daniel Tanoni, Founder & Master Director of Bali Best Buy Furniture",
   ariaLabel,
   className,
 }: AboutBigTypeStackProps) => {
