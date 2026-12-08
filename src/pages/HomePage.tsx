@@ -52,8 +52,8 @@ export default function HomePage() {
           founderName="Daniel Tanoni"
           founderRole="Founder & Master Director"
           founderQuote="Furniture belongs to the place. The brief comes first — dimensions, setting, purpose, and the people who will use it. We develop made-to-order furniture to respond directly to those requirements."
-          founderImageSrc="photo://Daniel Tanoni founder Bali Best Buy Furniture custom woodworking craftsman portrait"
-          founderImageAlt="Daniel Tanoni - Founder of Bali Best Buy Furniture"
+          founderImageSrc="https://img.b2bpic.net/free-photo/man-working-his-wood-shop-with-tools-equipment_23-2150861557.jpg"
+          founderImageAlt="Man working in his wood shop with tools and equipment"
           items={[
             {
               title: "20+ Years of Craftsmanship",
@@ -69,8 +69,8 @@ export default function HomePage() {
             }
           ]}
           media="image"
-          productImageSrc="photo://custom teak furniture woodworking workshop Bali craftsman"
-          productImageAlt="Bali Best Buy Furniture custom teak workshop in Kerobokan Bali"
+          productImageSrc="https://img.b2bpic.net/free-photo/male-wood-worker-his-shop-working-with-tools-equipment_23-2150861596.jpg"
+          productImageAlt="Male wood worker in his shop working with tools and equipment"
         />
       </div>
 
