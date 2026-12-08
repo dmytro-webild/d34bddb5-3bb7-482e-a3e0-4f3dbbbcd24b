@@ -41,31 +41,36 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBigTypeStack" data-webild-section-id="AboutBigTypeStack-1" data-section="about">
         <AboutBigTypeStack
-          title="OUR APPROACH"
+          title="OUR STORY & FOUNDER"
           lines={[
+            "FOUNDED BY DANIEL TANONI",
             "BRIEF FIRST",
             "CUSTOM TEAK",
-            "BALI WORKSHOP",
             "EST. 2005"
           ]}
-          script="Made to Order Since 2005 · Kerobokan, Bali"
+          script="Established 2005 · Kerobokan, Bali"
+          founderName="Daniel Tanoni"
+          founderRole="Founder & Master Director"
+          founderQuote="Furniture belongs to the place. The brief comes first — dimensions, setting, purpose, and the people who will use it. We develop made-to-order furniture to respond directly to those requirements."
+          founderImageSrc="photo://Daniel Tanoni founder Bali Best Buy Furniture custom woodworking craftsman portrait"
+          founderImageAlt="Daniel Tanoni - Founder of Bali Best Buy Furniture"
           items={[
             {
-              title: "Founded by Daniel Tanoni",
-              description: "Established in 2005 in Kerobokan, Bali, specializing in bespoke made-to-order teak furniture, custom joinery, and tailored interior solutions driven by client brief and project requirements."
+              title: "20+ Years of Craftsmanship",
+              description: "Founded in 2005 by Daniel Tanoni in Kerobokan, Bali, BBBF has grown into a leading made-to-order furniture studio, handcrafting custom solid teak furniture and joinery for luxury private villas, boutique resorts, and fine dining spaces."
             },
             {
               title: "Furniture Belongs to the Space",
-              description: "Every project starts with the brief—dimensions, layout, spatial purpose, and architectural style. We design and craft custom furniture to respond directly to those needs rather than asking spaces to adapt to standard mass-produced items."
+              description: "Every commission begins with the architectural brief—dimensions, layout, spatial purpose, and living style. Rather than asking spaces to adapt to standard mass-produced items, we engineer bespoke pieces that elevate every room."
+            },
+            {
+              title: "Kerobokan & Lombok Workshops",
+              description: "With dedicated artisan workshops in Kerobokan (Bali) and Praya Barat (Lombok), our team manages everything from raw teak kiln-drying and custom joinery to hand-finishing, export packaging, and white-glove installation."
             }
           ]}
-          model={{
-            rx: -27,
-            ry: 396
-          }}
           media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-14yqqu2v.jpg"
-          productImageAlt="Bali Best Buy Furniture company profile heritage"
+          productImageSrc="photo://custom teak furniture woodworking workshop Bali craftsman"
+          productImageAlt="Bali Best Buy Furniture custom teak workshop in Kerobokan Bali"
         />
       </div>
 

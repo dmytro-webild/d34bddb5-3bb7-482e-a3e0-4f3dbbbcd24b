@@ -85,7 +85,7 @@ const Tile = ({ item, index, n, geo, x, animateIn, delay, duration, ease }: Tile
       initial={animateIn ? { y: "110%" } : false}
       animate={{ y: "0%" }}
       transition={{ duration: duration + 0.2, ease, delay }}
-      className="absolute inset-y-0 left-0 overflow-hidden rounded-t-full bg-card will-change-transform shadow-xs"
+      className="absolute inset-y-0 left-0 overflow-hidden rounded-full aspect-[3/4] bg-card will-change-transform shadow-xs"
     >
       <div className="absolute inset-0">
         <MotionMedia
