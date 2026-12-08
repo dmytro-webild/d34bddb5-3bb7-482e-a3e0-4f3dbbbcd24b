@@ -129,34 +129,46 @@ export default function HomePage() {
           script="Real spaces. Made-to-order furniture. Six documented hospitality, residential and restaurant projects."
           items={[
             {
-              label: "01 / Hiliwatu Resort",
+              label: "Hiliwatu Resort",
               location: "Ubud / Bali",
-              value: "Made-to-order furniture for guest rooms, lobby seating, cafe settings and poolside areas."
+              value: "Made-to-order furniture for guest rooms, lobby seating, cafe settings and poolside areas.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640004-qcz36n60.png",
+              imageAlt: "Hiliwatu Resort Ubud custom teak guest room and spa furniture"
             },
             {
-              label: "02 / Lokale Resort & Villa",
+              label: "Lokale Resort & Villa",
               location: "Pererenan / Bali",
-              value: "Furniture for reception, front office and guest rooms, including shared lounge settings."
+              value: "Furniture for reception, front office and guest rooms, including shared lounge settings.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640006-vjs9xeai.png",
+              imageAlt: "Lokale Resort & Villa Pererenan poolside sun loungers and outdoor shade parasol"
             },
             {
-              label: "03 / Vinaka Villa",
+              label: "Vinaka Villa",
               location: "Canggu / Bali",
-              value: "One villa. Four distinct furniture areas: dining area, kitchen, lounge and bedroom."
+              value: "One villa. Four distinct furniture areas: dining area, kitchen, lounge and bedroom.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640007-296xqnin.png",
+              imageAlt: "Vinaka Villa Canggu custom teak kitchen cabinetry and kitchen island"
             },
             {
-              label: "04 / Nasi Lemak Wak Teni",
+              label: "Nasi Lemak Wak Teni",
               location: "Discovery Mall / Kuta",
-              value: "Custom restaurant furniture, including dining tables, chairs and banquette seating (Interior design: Bali Best Design)."
+              value: "Custom restaurant furniture, including dining tables, chairs and banquette seating (Interior design: Bali Best Design).",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640009-pn1spb2y.png",
+              imageAlt: "Nasi Lemak Wak Teni restaurant custom banquette seating and dining set"
             },
             {
-              label: "05 / Goemerot Restaurant",
+              label: "Goemerot Restaurant",
               location: "Trans Studio Mall / Denpasar",
-              value: "Custom dining tables and chairs made for the restaurant area, shown during installation."
+              value: "Custom dining tables and chairs made for the restaurant area, shown during installation.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
+              imageAlt: "Goemerot Restaurant Trans Studio Mall custom teak dining tables and chairs"
             },
             {
-              label: "06 / Boni Beach Restaurant",
+              label: "Boni Beach Restaurant",
               location: "Selong Belanak / Lombok",
-              value: "Made-to-order teak dining tables and chairs produced for a coastal restaurant environment."
+              value: "Made-to-order teak dining tables and chairs produced for a coastal restaurant environment.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
+              imageAlt: "Boni Beach Restaurant Lombok coastal teak dining set"
             }
           ]}
           counterFrom={2005}

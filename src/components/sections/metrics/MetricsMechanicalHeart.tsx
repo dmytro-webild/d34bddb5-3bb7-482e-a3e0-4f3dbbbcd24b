@@ -8,7 +8,7 @@ import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Fact = { label: string; value: string; location?: string };
+type Fact = { label: string; value: string; location?: string; imageSrc?: string; imageAlt?: string };
 
 type MetricsMechanicalHeartProps = {
   titleMuted?: string;
@@ -139,8 +139,19 @@ const MetricsMechanicalHeart = ({
               <div>
                 <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] opacity-70 mb-3">
                   <span>0{index + 1}</span>
-                  <span>BALI & LOMBOK</span>
+                  <span className="uppercase">{item.location ?? "BALI & LOMBOK"}</span>
                 </div>
+                {item.imageSrc && (
+                  <div className="my-3 aspect-[16/10] w-full overflow-hidden rounded-full bg-black/5 shadow-xs">
+                    <MotionMedia
+                      src={item.imageSrc}
+                      alt={item.imageAlt ?? item.label}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
+                  </div>
+                )}
                 <h3 className="text-[length:var(--text-h3)] font-medium leading-[1.2] tracking-[var(--heading-tracking)] mb-3">
                   {item.label}
                 </h3>
