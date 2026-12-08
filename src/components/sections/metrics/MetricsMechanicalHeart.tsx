@@ -110,7 +110,7 @@ const MetricsMechanicalHeart = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-              className="relative my-8 aspect-[21/9] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted"
+              className="relative my-8 aspect-[21/9] w-full overflow-hidden rounded-full bg-muted shadow-xs"
             >
               <MotionMedia
                 src={productImageSrc}

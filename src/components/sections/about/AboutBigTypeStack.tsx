@@ -1,5 +1,5 @@
 import { Fragment, useRef } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -13,12 +13,13 @@ type Item = { title: string; description: string };
 type AboutBigTypeStackProps = {
   title?: string;
   script?: string;
-  ghost?: string;
   lines?: string[];
-  mark?: { line: number; side: "before" | "after" };
   items?: Item[];
-  tone?: "light" | "dark";
-  backgroundSrc?: string;
+  founderName?: string;
+  founderRole?: string;
+  founderQuote?: string;
+  founderImageSrc?: string;
+  founderImageAlt?: string;
   model?: ModelChapter;
   media?: "model" | "image";
   productImageSrc?: string;
@@ -27,47 +28,43 @@ type AboutBigTypeStackProps = {
   className?: string;
 };
 
-const TRAVEL = 0.18;
-const SHIFT = (TRAVEL / (1 + 2 * TRAVEL)) * 100;
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
 const AboutBigTypeStack = ({
-  title = "OUR APPROACH",
-  script = "Made to Order Since 2005 · Kerobokan, Bali",
-  lines = ["BRIEF FIRST", "CUSTOM TEAK", "BALI WORKSHOP", "EST. 2005"],
+  title = "OUR STORY & FOUNDER",
+  script = "Established 2005 · Kerobokan, Bali",
+  lines = ["FOUNDED BY DANIEL TANONI", "BRIEF FIRST", "CUSTOM TEAK", "BALI WORKSHOP"],
+  founderName = "Daniel Tanoni",
+  founderRole = "Founder & Master Craftsman",
+  founderQuote = "Furniture belongs to the place. The brief comes first — dimensions, setting, purpose, and the people who will use it. We develop made-to-order furniture to respond directly to those requirements.",
+  founderImageSrc = "https://img.b2bpic.net/free-photo/handsome-carpenter-working-with-wood_1157-26112.jpg",
+  founderImageAlt = "Handsome carpenter working with a wood",
   items = [
     {
-      title: "Founded by Daniel Tanoni",
-      description: "Established in 2005 in Kerobokan, Bali, specializing in bespoke made-to-order teak furniture, custom joinery, and tailored interior solutions driven by client brief and project requirements.",
+      title: "20+ Years of Craftsmanship",
+      description: "Founded in 2005 by Daniel Tanoni in Kerobokan, Bali, BBBF has grown into a leading made-to-order furniture studio, handcrafting custom solid teak furniture and joinery for luxury private villas, boutique resorts, and fine dining spaces.",
     },
     {
       title: "Furniture Belongs to the Space",
-      description: "Every project starts with the brief—dimensions, layout, spatial purpose, and architectural style. We design and craft custom furniture to respond directly to those needs rather than asking spaces to adapt to standard mass-produced items.",
+      description: "Every commission begins with the architectural brief—dimensions, layout, spatial purpose, and living style. Rather than asking spaces to adapt to standard mass-produced items, we engineer bespoke pieces that elevate every room.",
+    },
+    {
+      title: "Kerobokan & Lombok Workshops",
+      description: "With dedicated artisan workshops in Kerobokan (Bali) and Praya Barat (Lombok), our team manages everything from raw teak kiln-drying and custom joinery to hand-finishing, export packaging, and white-glove installation.",
     },
   ],
   model,
   media = "image",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-14yqqu2v.jpg",
-  productImageAlt = "Bali Best Buy Furniture company profile heritage",
+  productImageSrc = "https://img.b2bpic.net/free-photo/artisan-doing-woodcutting_23-2150600746.jpg",
+  productImageAlt = "Artisan doing woodcutting",
   ariaLabel,
   className,
 }: AboutBigTypeStackProps) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const mediaRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const inView = useInView(titleRef, { once: true, margin: "0px 0px -10% 0px" });
   const shown = reduce || inView;
 
   const words = title.split(/\s+/).filter(Boolean);
-
-  const grow = useScroll({ target: mediaRef, offset: ["start end", "start start"] });
-  const drift = useScroll({ target: mediaRef, offset: ["start end", "end start"] });
-  const clipPath = useTransform(grow.scrollYProgress, (p) => {
-    const a = 1 - clamp01(p);
-    return `inset(0% calc((100% - var(--container)) / 2 * ${a}) ${a * 20}% calc((100% - var(--container)) / 2 * ${a}) round calc(var(--radius-image) * ${a}))`;
-  });
-  const y = useTransform(drift.scrollYProgress, (p) => `${-SHIFT + clamp01(p) * 2 * SHIFT}%`);
 
   return (
     <section
@@ -76,6 +73,7 @@ const AboutBigTypeStack = ({
       className={cn("relative bg-background py-[var(--section-space)] text-foreground overflow-hidden", className)}
     >
       <div className="mx-auto w-[var(--container)]">
+        {/* Header Block */}
         <div className="flex flex-col gap-4">
           {script && (
             <motion.p
@@ -117,7 +115,7 @@ const AboutBigTypeStack = ({
               className="mt-2 flex flex-wrap gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground"
             >
               {lines.map((line, i) => (
-                <span key={i} className="rounded-full bg-tint-1 px-3 py-1 font-medium text-deep">
+                <span key={i} className="rounded-full bg-tint-1 px-3.5 py-1 font-medium text-deep">
                   {line}
                 </span>
               ))}
@@ -125,52 +123,90 @@ const AboutBigTypeStack = ({
           )}
         </div>
 
-        {items.length > 0 && (
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {/* Founder & Brand Story Grid */}
+        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Founder Card */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: "1.5rem" }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
+            className="flex flex-col justify-between rounded-[var(--radius-card)] bg-tint-1 p-[clamp(1.5rem,3vw,2.5rem)] text-deep lg:col-span-5"
+          >
+            <div>
+              {/* Oval Founder Portrait */}
+              <div className="relative mx-auto mb-6 aspect-[4/5] w-full max-w-[260px] overflow-hidden rounded-full shadow-md ring-4 ring-background/60">
+                <MotionMedia
+                  src={founderImageSrc}
+                  alt={founderImageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover"
+                />
+              </div>
+
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1 text-center">
+                MEET THE FOUNDER
+              </p>
+              <h3 className="text-[length:var(--text-h2)] font-medium leading-[1.1] tracking-[var(--heading-tracking)] text-center mb-1">
+                {founderName}
+              </h3>
+              <p className="font-mono text-[length:var(--text-small)] opacity-70 text-center mb-6">
+                {founderRole}
+              </p>
+            </div>
+
+            <blockquote className="rounded-[var(--radius)] bg-background/50 p-4 italic text-[length:var(--text-body)] leading-[1.5] text-deep/90 border-l-2 border-accent">
+              "{founderQuote}"
+            </blockquote>
+          </motion.div>
+
+          {/* Story Cards Column */}
+          <div className="flex flex-col gap-6 lg:col-span-7">
             {items.map((item, index) => (
               <motion.div
                 key={index}
                 initial={reduce ? false : { opacity: 0, y: "1.5rem" }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 + index * 0.1 }}
+                transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 + index * 0.08 }}
                 className={cn(
-                  "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.5rem,3vw,2.5rem)] text-deep",
-                  index % 2 === 0 ? "bg-tint-1" : "bg-tint-2"
+                  "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.5rem,2.8vw,2.25rem)] text-deep",
+                  index % 2 === 0 ? "bg-tint-2" : "bg-tint-3"
                 )}
               >
                 <div>
-                  <p aria-hidden="true" className="font-mono text-[length:var(--text-label)] opacity-60 mb-2">
-                    0{index + 1}
-                  </p>
-                  <h3 className="text-[length:var(--text-h2)] font-medium leading-[1.1] tracking-[var(--heading-tracking)] mb-4">
+                  <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] opacity-60 mb-2">
+                    <span>STORY 0{index + 1}</span>
+                    <span>BALI BEST BUY FURNITURE</span>
+                  </div>
+                  <h3 className="text-[length:var(--text-h2)] font-medium leading-[1.1] tracking-[var(--heading-tracking)] mb-3">
                     {item.title}
                   </h3>
                 </div>
-                <p className="text-[length:var(--text-body)] leading-[1.5] opacity-85">
+                <p className="text-[length:var(--text-body-lg)] leading-[1.5] opacity-85">
                   {item.description}
                 </p>
               </motion.div>
             ))}
           </div>
-        )}
-      </div>
+        </div>
 
-      <div ref={mediaRef} className="relative mt-12 min-h-[50svh] w-full lg:min-h-[70svh]">
-        {media === "model" ? (
-          <div aria-hidden data-model-anchor className="relative mx-auto aspect-[16/9] w-full max-w-[var(--container)]" />
-        ) : (
+        {/* Oval Workshop Showcase Banner */}
+        {productImageSrc && (
           <motion.div
-            style={reduce ? undefined : { clipPath }}
-            className="absolute inset-0 overflow-hidden bg-muted will-change-[clip-path]"
+            initial={reduce ? false : { opacity: 0, y: "1.5rem" }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 }}
+            className="relative mt-12 aspect-[21/9] w-full overflow-hidden rounded-full bg-muted shadow-sm"
           >
             <MotionMedia
               src={productImageSrc}
               alt={productImageAlt}
               loading="lazy"
               decoding="async"
-              style={{ y: reduce ? 0 : y, top: `${-TRAVEL * 100}%`, height: `${(1 + 2 * TRAVEL) * 100}%` }}
-              className="absolute inset-x-0 w-full object-cover will-change-transform"
+              className="size-full object-cover"
             />
           </motion.div>
         )}
