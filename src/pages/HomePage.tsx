@@ -160,14 +160,14 @@ export default function HomePage() {
               label: "Goemerot Restaurant",
               location: "Trans Studio Mall / Denpasar",
               value: "Custom dining tables and chairs made for the restaurant area, shown during installation.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png?_wi=1",
               imageAlt: "Goemerot Restaurant Trans Studio Mall custom teak dining tables and chairs"
             },
             {
               label: "Boni Beach Restaurant",
               location: "Selong Belanak / Lombok",
               value: "Made-to-order teak dining tables and chairs produced for a coastal restaurant environment.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png?_wi=2",
               imageAlt: "Boni Beach Restaurant Lombok coastal teak dining set"
             }
           ]}
