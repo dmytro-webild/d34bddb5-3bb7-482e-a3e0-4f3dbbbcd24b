@@ -86,7 +86,7 @@ export default function HomePage() {
               title: "Villas & Private Homes",
               type: "Dining, living, bedroom and storage pieces",
               value: "Made to Order",
-              imageSrc: "https://images.pexels.com/photos/38199516/pexels-photo-38199516.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=38199516",
+              imageSrc: "https://images.pexels.com/photos/5252538/pexels-photo-5252538.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=5252538",
               imageAlt: "Dining, living, bedroom and storage pieces for private villas"
             },
             {
