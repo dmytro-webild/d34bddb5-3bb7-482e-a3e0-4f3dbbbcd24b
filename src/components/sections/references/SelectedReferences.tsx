@@ -153,7 +153,7 @@ export default function SelectedReferences({
             onClick={() => setActiveTab("all")}
             className={cn(
               "rounded-full px-5 py-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-all cursor-pointer",
-              activeTab === "all" ? "bg-foreground text-background font-semibold" : "bg-tint-1 text-deep hover:bg-tint-2"
+              activeTab === "all" ? "bg-foreground text-background font-semibold" : "bg-secondary/50 text-foreground hover:bg-secondary"
             )}
           >
             All References ({baliReferences.length + internationalReferences.length})
@@ -163,7 +163,7 @@ export default function SelectedReferences({
             onClick={() => setActiveTab("bali")}
             className={cn(
               "rounded-full px-5 py-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-all cursor-pointer",
-              activeTab === "bali" ? "bg-foreground text-background font-semibold" : "bg-tint-1 text-deep hover:bg-tint-2"
+              activeTab === "bali" ? "bg-foreground text-background font-semibold" : "bg-secondary/50 text-foreground hover:bg-secondary"
             )}
           >
             Bali & Indonesia ({baliReferences.length})
@@ -173,7 +173,7 @@ export default function SelectedReferences({
             onClick={() => setActiveTab("intl")}
             className={cn(
               "rounded-full px-5 py-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-all cursor-pointer",
-              activeTab === "intl" ? "bg-foreground text-background font-semibold" : "bg-tint-1 text-deep hover:bg-tint-2"
+              activeTab === "intl" ? "bg-foreground text-background font-semibold" : "bg-secondary/50 text-foreground hover:bg-secondary"
             )}
           >
             International ({internationalReferences.length})
@@ -189,10 +189,10 @@ export default function SelectedReferences({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-              className="flex flex-col justify-between rounded-[var(--radius-card)] bg-tint-1 p-[clamp(1.5rem,3vw,2.5rem)] text-deep"
+              className="flex flex-col justify-between rounded-[var(--radius-card)] bg-secondary/30 border border-border/50 p-[clamp(1.5rem,3vw,2.5rem)] text-foreground"
             >
               <div>
-                <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70 mb-4">
+                <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-4">
                   <span>REGION 01</span>
                   <span>BALI & INDONESIA</span>
                 </div>
@@ -200,14 +200,14 @@ export default function SelectedReferences({
                   Bali & Indonesia Projects
                 </h3>
 
-                <ul className="divide-y divide-current/15">
+                <ul className="divide-y divide-border/40">
                   {baliReferences.map((ref, idx) => (
                     <li key={idx} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
                       <div>
                         <p className="text-[length:var(--text-body-lg)] font-medium leading-[1.2]">{ref.name}</p>
-                        <p className="font-mono text-[length:var(--text-small)] opacity-70 mt-0.5">{ref.type}</p>
+                        <p className="font-mono text-[length:var(--text-small)] text-muted-foreground mt-0.5">{ref.type}</p>
                       </div>
-                      <span className="font-mono text-[length:var(--text-label)] rounded-full border border-current/20 px-3 py-1 shrink-0 ml-4">
+                      <span className="font-mono text-[length:var(--text-label)] rounded-full border border-border/60 px-3 py-1 shrink-0 ml-4 text-muted-foreground">
                         {ref.location}
                       </span>
                     </li>
@@ -224,10 +224,10 @@ export default function SelectedReferences({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-              className="flex flex-col justify-between rounded-[var(--radius-card)] bg-tint-2 p-[clamp(1.5rem,3vw,2.5rem)] text-deep"
+              className="flex flex-col justify-between rounded-[var(--radius-card)] bg-secondary/30 border border-border/50 p-[clamp(1.5rem,3vw,2.5rem)] text-foreground"
             >
               <div>
-                <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70 mb-4">
+                <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-4">
                   <span>REGION 02</span>
                   <span>GLOBAL ARCHIVE</span>
                 </div>
@@ -235,14 +235,14 @@ export default function SelectedReferences({
                   International Projects
                 </h3>
 
-                <ul className="divide-y divide-current/15">
+                <ul className="divide-y divide-border/40">
                   {internationalReferences.map((ref, idx) => (
                     <li key={idx} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
                       <div>
                         <p className="text-[length:var(--text-body-lg)] font-medium leading-[1.2]">{ref.name}</p>
-                        <p className="font-mono text-[length:var(--text-small)] opacity-70 mt-0.5">{ref.type}</p>
+                        <p className="font-mono text-[length:var(--text-small)] text-muted-foreground mt-0.5">{ref.type}</p>
                       </div>
-                      <span className="font-mono text-[length:var(--text-label)] rounded-full border border-current/20 px-3 py-1 shrink-0 ml-4">
+                      <span className="font-mono text-[length:var(--text-label)] rounded-full border border-border/60 px-3 py-1 shrink-0 ml-4 text-muted-foreground">
                         {ref.location}
                       </span>
                     </li>
@@ -259,11 +259,11 @@ export default function SelectedReferences({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-          className="mt-10 rounded-[var(--radius-card)] bg-tint-3 p-[clamp(1.5rem,3vw,2.5rem)] text-deep"
+          className="mt-10 rounded-[var(--radius-card)] bg-secondary/40 border border-border/50 p-[clamp(1.5rem,3vw,2.5rem)] text-foreground"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
             <div>
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70 mb-1">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">
                 OFFICIAL BBBF CATALOGUE LIBRARY
               </p>
               <h3 className="text-[length:var(--text-h2)] font-medium leading-[1.1] tracking-[var(--heading-tracking)]">
@@ -279,7 +279,7 @@ export default function SelectedReferences({
             {catalogues.map((cat, idx) => (
               <span
                 key={idx}
-                className="rounded-full bg-background/80 px-4 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-medium text-foreground shadow-2xs"
+                className="rounded-full bg-background px-4 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-medium text-foreground border border-border/40"
               >
                 {cat}
               </span>

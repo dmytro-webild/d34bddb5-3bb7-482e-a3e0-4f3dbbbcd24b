@@ -28,8 +28,6 @@ type MetricsMechanicalHeartProps = {
   className?: string;
 };
 
-const TINTS = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
-
 const MetricsMechanicalHeart = ({
   titleMuted = "SELECTED",
   title = "PROJECTS",
@@ -70,7 +68,7 @@ const MetricsMechanicalHeart = ({
               transition={{ duration: kit.base, ease: kit.ease }}
               className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground"
             >
-              <span className="size-2 rounded-full bg-tint-1" />
+              <span className="size-2 rounded-full bg-foreground/20" />
               <span>EST. {counterFrom} — {counterTo}{counterSuffix}</span>
             </motion.p>
 
@@ -110,7 +108,7 @@ const MetricsMechanicalHeart = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-              className="relative my-8 aspect-[21/9] w-full overflow-hidden rounded-full bg-muted shadow-xs"
+              className="relative my-10 aspect-[21/9] w-full overflow-hidden rounded-full bg-muted/40 shadow-xs"
             >
               <MotionMedia
                 src={productImageSrc}
@@ -123,7 +121,7 @@ const MetricsMechanicalHeart = ({
           )
         )}
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <motion.div
               key={index}
@@ -131,32 +129,29 @@ const MetricsMechanicalHeart = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: index * 0.06 }}
-              className={cn(
-                "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.25rem,2.2vw,2rem)] text-deep transition-transform duration-[var(--dur-fast)] hover:scale-[1.02]",
-                TINTS[index % TINTS.length]
-              )}
+              className="group flex flex-col justify-between bg-transparent p-0 text-foreground transition-all duration-[var(--dur-fast)]"
             >
               <div>
-                <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] opacity-70 mb-3">
-                  <span>0{index + 1}</span>
-                  <span className="uppercase">{item.location ?? "BALI & LOMBOK"}</span>
-                </div>
                 {item.imageSrc && (
-                  <div className="my-3 aspect-[16/10] w-full overflow-hidden rounded-full bg-black/5 shadow-xs">
+                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/30">
                     <MotionMedia
                       src={item.imageSrc}
                       alt={item.imageAlt ?? item.label}
                       loading="lazy"
                       decoding="async"
-                      className="size-full object-cover"
+                      className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
                 )}
-                <h3 className="text-[length:var(--text-h3)] font-medium leading-[1.2] tracking-[var(--heading-tracking)] mb-3">
+                <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-2">
+                  <span>0{index + 1}</span>
+                  <span>{item.location ?? "BALI & LOMBOK"}</span>
+                </div>
+                <h3 className="text-[length:var(--text-h3)] font-medium leading-[1.2] tracking-[var(--heading-tracking)] text-foreground mb-2 group-hover:text-muted-foreground transition-colors">
                   {item.label}
                 </h3>
               </div>
-              <p className="text-[length:var(--text-body)] leading-[1.45] opacity-85">
+              <p className="text-[length:var(--text-body)] leading-[1.5] text-muted-foreground mt-1">
                 {item.value}
               </p>
             </motion.div>
