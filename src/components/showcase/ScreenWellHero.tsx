@@ -24,7 +24,7 @@ type ScreenWellHeroProps = {
   productImageAlt?: string;
 };
 
-const DEFAULT_TEAK_SCREENS = [
+const DEFAULT_FURNITURE_SCREENS = [
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
@@ -33,6 +33,11 @@ const DEFAULT_TEAK_SCREENS = [
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-14yqqu2v.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
   "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-37k4l0t5.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170952-mn8cvbwg.png",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170953-obbrmzsj.png",
+  "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170954-x2l139wm.png",
 ];
 
 const RADIUS = 5;
@@ -71,12 +76,12 @@ function makeCurvedScreen(width: number, height: number) {
 }
 
 const ScreenWellHero = ({
-  screens = DEFAULT_TEAK_SCREENS,
-  badgeText = "MADE TO ORDER SINCE 2005 · EST. BALI 2005",
+  screens = DEFAULT_FURNITURE_SCREENS,
+  badgeText = "FURNITURE MADE TO ORDER · EST. 2005 · KEROBOKAN, BALI",
   title = "BALI BEST BUY",
-  subtitle = "Bespoke Made-to-Order Teak Furniture & Custom Joinery for Villas, Resorts & Restaurants",
-  primaryButton = { text: "Our Capabilities", href: "#capabilities" },
-  secondaryButton = { text: "Discuss Your Brief", href: "#contact" },
+  subtitle = "Custom teak craftsmanship & bespoke joinery for private villas, luxury resorts and restaurants across Bali & worldwide.",
+  primaryButton = { text: "Discuss Your Brief", href: "#contact" },
+  secondaryButton = { text: "Explore Capabilities", href: "#capabilities" },
   length = 2.5,
   ariaLabel,
   className,
@@ -112,8 +117,10 @@ const ScreenWellHero = ({
       return;
     }
     const tone = new THREE.Color(0xffffff);
-    const bg = getComputedStyle(section).backgroundColor;
-    if (bg.startsWith("rgb(") || bg.startsWith("#")) tone.setStyle(bg);
+    const sectionBg = getComputedStyle(section).backgroundColor;
+    const bodyBg = getComputedStyle(document.body).backgroundColor;
+    const bgStr = sectionBg && sectionBg !== "rgba(0, 0, 0, 0)" && sectionBg !== "transparent" ? sectionBg : bodyBg;
+    if (bgStr && (bgStr.startsWith("rgb(") || bgStr.startsWith("#"))) tone.setStyle(bgStr);
 
     const budget = frameBudget();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -379,7 +386,7 @@ const ScreenWellHero = ({
         >
           {badgeText && (
             <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center justify-center gap-2">
-              <span className="size-2 rounded-full bg-accent" />
+              <span className="size-2 rounded-full bg-foreground" />
               <span>{badgeText}</span>
             </p>
           )}
@@ -394,7 +401,7 @@ const ScreenWellHero = ({
           </h1>
 
           {subtitle && (
-            <p className="max-w-[34em] text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+            <p className="max-w-[34em] text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground font-sans">
               {subtitle}
             </p>
           )}

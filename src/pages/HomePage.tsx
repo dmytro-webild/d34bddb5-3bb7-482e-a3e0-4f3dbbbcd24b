@@ -1,4 +1,4 @@
-import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutBigTypeStack from "@/components/sections/about/AboutBigTypeStack";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
 import MetricsMechanicalHeart from "@/components/sections/metrics/MetricsMechanicalHeart";
@@ -16,20 +16,13 @@ export default function HomePage() {
 
       <LoaderRingProgress />
 
-      <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
-        <HeroWordmarkDial
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero">
+        <ScreenWellHero
           title="BALI BEST BUY"
-          modelPose={{ rx: -15, ry: 45, radius: 7.5, scale: 0.95 }}
-          colorLabel="FURNITURE MADE TO ORDER"
-          items={[
-            {
-              name: "Furniture made to order. Custom teak craftsmanship & bespoke joinery for private villas, luxury resorts and restaurants across Bali & worldwide."
-            }
-          ]}
-          modelLabel="KEROBOKAN, BALI"
-          model="EST. 2005"
-          introDelay={2.6}
-          media="model"
+          badgeText="FURNITURE MADE TO ORDER · EST. 2005 · KEROBOKAN, BALI"
+          subtitle="Custom teak craftsmanship & bespoke joinery for private villas, luxury resorts and restaurants across Bali & worldwide."
+          primaryButton={{ text: "Discuss Your Brief", href: "#contact" }}
+          secondaryButton={{ text: "Explore Capabilities", href: "#capabilities" }}
         />
       </div>
 
