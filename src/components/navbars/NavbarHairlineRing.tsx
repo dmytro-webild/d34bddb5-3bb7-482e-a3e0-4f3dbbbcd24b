@@ -18,7 +18,7 @@ type NavbarHairlineRingProps = {
 const DEFAULT_LINKS: NavLink[] = [
   { text: "Our Approach", href: "#about" },
   { text: "Capabilities", href: "#capabilities" },
-  { text: "Furniture Concepts", href: "#concepts" },
+  { text: "Selected Furniture", href: "#concepts" },
   { text: "Process", href: "#process" },
   { text: "FAQ", href: "#faq" },
 ];

@@ -11,7 +11,7 @@ export default function Layout() {
           links={[
             { text: "Our Approach", href: "#about" },
             { text: "Capabilities", href: "#capabilities" },
-            { text: "Furniture Concepts", href: "#concepts" },
+            { text: "Selected Furniture", href: "#concepts" },
             { text: "Process", href: "#process" },
             { text: "References", href: "#references" },
             { text: "FAQ", href: "#faq" },
