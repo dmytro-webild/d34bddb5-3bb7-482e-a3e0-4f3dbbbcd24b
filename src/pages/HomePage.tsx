@@ -196,8 +196,6 @@ export default function HomePage() {
 
       <div id="references" data-webild-section="SelectedReferences" data-webild-section-id="SelectedReferences-1" data-section="references">
         <SelectedReferences
-          title="SELECTED REFERENCES"
-          script="A wider body of work published in BBBF's official project archive across Bali and international markets."
           productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg"
           productImageAlt="Bali Best Buy Furniture selected global references"
         />

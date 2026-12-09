@@ -67,8 +67,8 @@ const DEFAULT_CATALOGUES = [
 ];
 
 export default function SelectedReferences({
-  title = "SELECTED REFERENCES",
-  script = "A Wider Body of Work Across Bali & International Markets",
+  title,
+  script,
   baliReferences = DEFAULT_BALI_REFERENCES,
   internationalReferences = DEFAULT_INTL_REFERENCES,
   catalogues = DEFAULT_CATALOGUES,
@@ -83,7 +83,7 @@ export default function SelectedReferences({
   const kit = useKitMotion();
   const [activeTab, setActiveTab] = useState<"all" | "bali" | "intl">("all");
 
-  const words = title.split(/\s+/).filter(Boolean);
+  const words = title ? title.split(/\s+/).filter(Boolean) : [];
 
   const rise = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: "1.5rem" },
@@ -94,38 +94,42 @@ export default function SelectedReferences({
 
   return (
     <section
-      aria-label={ariaLabel ?? title}
+      aria-label={ariaLabel ?? title ?? "References"}
       {...modelChapter(media === "model" ? model : undefined)}
       className={cn("relative bg-background py-[var(--section-space)] text-foreground overflow-hidden", className)}
     >
       <div className="mx-auto w-[var(--container)]">
         {/* Section Header */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col gap-2">
-            <motion.p
-              {...rise(0)}
-              className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-tint-1"
-            >
-              PROJECT ARCHIVE & REFERENCES
-            </motion.p>
-            <h2 className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] font-medium">
-              {words.map((word, i) => (
-                <Fragment key={i}>
-                  <motion.div {...rise(0.04 + i * 0.04)} className="inline-block">
-                    {word}
-                  </motion.div>
-                  {i < words.length - 1 && " "}
-                </Fragment>
-              ))}
-            </h2>
-          </div>
+        {(title || script) && (
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-2">
+              <motion.p
+                {...rise(0)}
+                className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-tint-1"
+              >
+                PROJECT ARCHIVE & REFERENCES
+              </motion.p>
+              {title && (
+                <h2 className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] font-medium">
+                  {words.map((word, i) => (
+                    <Fragment key={i}>
+                      <motion.div {...rise(0.04 + i * 0.04)} className="inline-block">
+                        {word}
+                      </motion.div>
+                      {i < words.length - 1 && " "}
+                    </Fragment>
+                  ))}
+                </h2>
+              )}
+            </div>
 
-          {script && (
-            <motion.p {...rise(0.12)} className="max-w-[32ch] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
-              {script}
-            </motion.p>
-          )}
-        </div>
+            {script && (
+              <motion.p {...rise(0.12)} className="max-w-[32ch] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+                {script}
+              </motion.p>
+            )}
+          </div>
+        )}
 
         {/* Visual Preview Banner */}
         {productImageSrc && (
@@ -134,7 +138,10 @@ export default function SelectedReferences({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="relative my-10 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 shadow-xs flex items-center justify-center border border-border/40 p-4"
+            className={cn(
+              "relative aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 shadow-xs flex items-center justify-center border border-border/40 p-4",
+              (title || script) ? "my-10" : "mb-10"
+            )}
           >
             <MotionMedia
               src={productImageSrc}
@@ -147,7 +154,7 @@ export default function SelectedReferences({
         )}
 
         {/* Tab Filters */}
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className={cn("flex flex-wrap gap-3", (title || script || productImageSrc) ? "mt-8" : "mt-0")}>
           <button
             type="button"
             onClick={() => setActiveTab("all")}
