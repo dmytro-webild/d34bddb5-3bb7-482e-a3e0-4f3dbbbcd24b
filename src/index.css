@@ -8,15 +8,15 @@
 }
 
 :root {
-  --primary-cta: #1e1e1e;
+  --primary-cta: #000000;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #eef0f5;
-  --secondary-cta-text: #1e1e1e;
-  --background-accent: #d6fcb8;
+  --secondary-cta: #f4f4f6;
+  --secondary-cta-text: #000000;
+  --background-accent: #e60000;
 
   --background: #ffffff;
-  --foreground: #1e1e1e;
-  --card: #eef0f5;
+  --foreground: #000000;
+  --card: #f4f4f6;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -24,20 +24,20 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #eef0f5;
-  --muted-foreground: #6b6f7a;
+  --muted: #f4f4f6;
+  --muted-foreground: #555555;
   --accent: var(--background-accent);
-  --accent-foreground: #1e1e1e;
-  --deep: #1e1e1e;
+  --accent-foreground: #ffffff;
+  --deep: #000000;
   --deep-foreground: #ffffff;
-  --destructive: #f35b3a;
+  --destructive: #e60000;
   --destructive-foreground: #ffffff;
-  --border: #e3e5ea;
-  --input: #c9ccd4;
-  --ring: var(--primary-cta);
-  --tint-1: #e6dcf5;
-  --tint-2: #d6fcb8;
-  --tint-3: #fbd3d1;
+  --border: #e2e2e5;
+  --input: #d4d4d8;
+  --ring: var(--background-accent);
+  --tint-1: #f4f4f6;
+  --tint-2: #ffe5e5;
+  --tint-3: #e60000;
 
   --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
