@@ -84,28 +84,28 @@ export default function HomePage() {
               title: "Villas & Private Homes",
               type: "Dining, living, bedroom and storage pieces",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg?_wi=2",
               imageAlt: "Dining, living, bedroom and storage pieces for private villas"
             },
             {
               title: "Resorts & Hospitality",
               type: "Guest rooms, reception, lounges and poolside furniture",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg?_wi=2",
               imageAlt: "Guest rooms, reception, lounges and poolside furniture for resorts"
             },
             {
               title: "Restaurants & Cafes",
               type: "Tables, chairs, benches and guest-facing furniture",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg?_wi=2",
               imageAlt: "Tables, chairs, benches and guest-facing furniture for restaurants and cafes"
             },
             {
               title: "Custom Cabinetry",
               type: "Kitchens, storage and built-in furniture",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg?_wi=2",
               imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
             }
           ]}
@@ -135,42 +135,42 @@ export default function HomePage() {
               label: "Private Villa Dining & Living",
               value: "Custom teak dining set, handcrafted chairs, and bespoke living room furniture.",
               location: "SEMINYAK, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg?_wi=3",
               imageAlt: "Custom teak dining set for private villa"
             },
             {
               label: "Resort Poolside Loungers",
               value: "Weather-resistant teak sun loungers, outdoor daybeds, and poolside side tables.",
               location: "PERERENAN, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg?_wi=3",
               imageAlt: "Teak sun loungers and outdoor pool daybeds"
             },
             {
               label: "Custom Kitchen Cabinetry",
               value: "Bespoke kitchen units, solid timber joinery, and custom storage islands.",
               location: "KEROBOKAN, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg?_wi=3",
               imageAlt: "Bespoke solid timber kitchen cabinetry"
             },
             {
               label: "Restaurant & Cafe Seating",
               value: "Tailored dining tables, chairs, benches, and guest seating for hospitality.",
               location: "BERAWA, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg?_wi=3",
               imageAlt: "Custom restaurant dining tables and seating"
             },
             {
               label: "Hotel & Lounge Feature Seating",
               value: "Lobby lounge chairs, reception feature furniture, and executive suites.",
               location: "ULUWATU, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg?_wi=2",
               imageAlt: "Hotel reception lounge chairs and feature furniture"
             },
             {
               label: "Outdoor Villa Terrace Dining",
               value: "Teak outdoor dining set and weather-treated terrace chairs.",
               location: "CANGGU, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg?_wi=2",
               imageAlt: "Vinaka Villa Canggu outdoor teak dining set"
             }
           ]}
