@@ -76,14 +76,14 @@ const CapabilityCard = ({ item, index, last, reduce, fallbackImageSrc, fallbackI
             </motion.p>
             {imageSrc && (
               <div className="col-start-2 row-start-1 aspect-[3/4] w-[clamp(5rem,22vw,7rem)] overflow-hidden rounded-[var(--radius-image)] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[clamp(14rem,20vw,18rem)] lg:w-full lg:rounded-[var(--radius-image)]">
-                <div className="relative h-full w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 flex items-center justify-center border border-border/30">
+                <div className="relative h-full w-full overflow-hidden rounded-[var(--radius-image)] bg-background/50 border border-border/30 flex items-center justify-center p-2">
                   <MotionMedia
                     src={imageSrc}
                     alt={imageAlt}
                     loading="lazy"
                     decoding="async"
                     variants={{ hidden: { scale: 1.05 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               </div>
@@ -123,28 +123,28 @@ const DEFAULT_ITEMS: Part[] = [
     title: "Villas & Private Homes",
     type: "Dining, living, bedroom and storage pieces",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg?_wi=1",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
     imageAlt: "Dining, living, bedroom and storage pieces for private villas"
   },
   {
     title: "Resorts & Hospitality",
     type: "Guest rooms, reception, lounges and poolside furniture",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg?_wi=1",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png",
     imageAlt: "Guest rooms, reception, lounges and poolside furniture for resorts"
   },
   {
     title: "Restaurants & Cafes",
     type: "Tables, chairs, benches and guest-facing furniture",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg?_wi=1",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170952-mn8cvbwg.png",
     imageAlt: "Tables, chairs, benches and guest-facing furniture for restaurants and cafes"
   },
   {
     title: "Custom Cabinetry",
     type: "Kitchens, storage and built-in furniture",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg?_wi=1",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170953-obbrmzsj.png",
     imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
   }
 ];
@@ -156,8 +156,8 @@ const ProductPartsLedger = ({
   items = DEFAULT_ITEMS,
   model,
   media = "image",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
-  productImageAlt = "Vinaka Villa Canggu outdoor dining set by Bali Best Buy Furniture",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
+  productImageAlt = "Bali Best Buy Furniture custom capabilities overview",
   className,
 }: ProductPartsLedgerProps) => {
   const reduce = !!useReducedMotion();

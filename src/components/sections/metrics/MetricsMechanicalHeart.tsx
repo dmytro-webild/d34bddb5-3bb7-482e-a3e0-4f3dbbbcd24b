@@ -12,46 +12,39 @@ type Fact = { label: string; value: string; location?: string; imageSrc?: string
 
 const DEFAULT_ITEMS: Fact[] = [
   {
-    label: "Private Villa Dining & Living",
-    value: "Custom teak dining set, handcrafted chairs, and bespoke living room furniture.",
+    label: "Custom Teak Dining & Living Suite",
+    value: "Solid teak sofa, handcrafted oval dining table, matching dining chairs, and cane mesh sideboard.",
     location: "SEMINYAK, BALI",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg?_wi=1",
-    imageAlt: "Custom teak dining set for private villa"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
+    imageAlt: "Custom teak sofa, oval dining table, chairs and cane sideboard set"
   },
   {
-    label: "Resort Poolside Loungers",
-    value: "Weather-resistant teak sun loungers, outdoor daybeds, and poolside side tables.",
+    label: "Resort Reception & Lounge Suite",
+    value: "Fluted teak curved bar counter, woven rattan lounge armchairs, and organic solid teak coffee table.",
     location: "PERERENAN, BALI",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg?_wi=1",
-    imageAlt: "Teak sun loungers and outdoor pool daybeds"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png",
+    imageAlt: "Curved fluted teak reception bar counter and lounge armchairs"
   },
   {
-    label: "Custom Kitchen Cabinetry",
-    value: "Bespoke kitchen units, solid timber joinery, and custom storage islands.",
-    location: "KEROBOKAN, BALI",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg?_wi=1",
-    imageAlt: "Bespoke solid timber kitchen cabinetry"
-  },
-  {
-    label: "Restaurant & Cafe Seating",
-    value: "Tailored dining tables, chairs, benches, and guest seating for hospitality.",
+    label: "Hospitality Dining & Booth Seating",
+    value: "Custom leather channel-tufted banquette, teak dining table, woven rattan armchairs, and spindle chairs.",
     location: "BERAWA, BALI",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg?_wi=1",
-    imageAlt: "Custom restaurant dining tables and seating"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170952-mn8cvbwg.png",
+    imageAlt: "Custom leather banquette booth seating and teak dining table"
   },
   {
-    label: "Hotel & Lounge Feature Seating",
-    value: "Lobby lounge chairs, reception feature furniture, and executive suites.",
+    label: "Bespoke Teak Kitchen & Cabinetry",
+    value: "Full-height solid teak kitchen cabinetry, fluted island, integrated wall oven, and built-in pantry.",
+    location: "KEROBOKAN, BALI",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170953-obbrmzsj.png",
+    imageAlt: "Custom solid teak kitchen cabinetry and fluted island counter"
+  },
+  {
+    label: "Villa Bedroom & Storage Suite",
+    value: "Tailored teak headboards, custom wardrobes, built-in storage, and handcrafted bedroom furniture.",
     location: "ULUWATU, BALI",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg?_wi=1",
-    imageAlt: "Hotel reception lounge chairs and feature furniture"
-  },
-  {
-    label: "Outdoor Villa Terrace Dining",
-    value: "Teak outdoor dining set and weather-treated terrace chairs.",
-    location: "CANGGU, BALI",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg?_wi=1",
-    imageAlt: "Vinaka Villa Canggu outdoor teak dining set"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170954-x2l139wm.png",
+    imageAlt: "Custom teak bedroom furniture suite and villa storage"
   }
 ];
 
@@ -75,8 +68,8 @@ type MetricsMechanicalHeartProps = {
 
 const MetricsMechanicalHeart = ({
   titleMuted = "SELECTED",
-  title = "PROJECTS",
-  script = "A selection of our real completed custom furniture projects across luxury villas, resorts, and restaurants.",
+  title = "FURNITURE",
+  script = "A curated selection of real completed custom teak furniture projects across villas, resorts & restaurants.",
   items = DEFAULT_ITEMS,
   counterFrom = 2005,
   counterTo = 2026,
@@ -84,8 +77,8 @@ const MetricsMechanicalHeart = ({
   ariaLabel,
   model,
   media = "image",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
-  productImageAlt = "Bali Best Buy Furniture completed project photo",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
+  productImageAlt = "Bali Best Buy Furniture completed project showcase",
   className,
 }: MetricsMechanicalHeartProps) => {
   const reduce = !!useReducedMotion();
@@ -153,14 +146,14 @@ const MetricsMechanicalHeart = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-              className="relative my-10 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 border border-border/40 shadow-xs flex items-center justify-center"
+              className="relative my-10 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 border border-border/40 shadow-xs flex items-center justify-center p-4"
             >
               <MotionMedia
                 src={productImageSrc}
                 alt={productImageAlt ?? ""}
                 loading="lazy"
                 decoding="async"
-                className="size-full object-cover"
+                className="size-full object-contain"
               />
             </motion.div>
           )
@@ -178,13 +171,13 @@ const MetricsMechanicalHeart = ({
             >
               <div>
                 {item.imageSrc && (
-                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 flex items-center justify-center border border-border/30">
+                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 flex items-center justify-center border border-border/30 p-2">
                     <MotionMedia
                       src={item.imageSrc}
                       alt={item.imageAlt ?? item.label}
                       loading="lazy"
                       decoding="async"
-                      className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 )}

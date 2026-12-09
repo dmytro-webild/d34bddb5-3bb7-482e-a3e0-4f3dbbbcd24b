@@ -53,8 +53,8 @@ const AboutBigTypeStack = ({
   ],
   model,
   media = "image",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
-  productImageAlt = "Daniel Tanoni, Founder & Master Director of Bali Best Buy Furniture",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
+  productImageAlt = "Bali Best Buy Furniture custom teak project showcase",
   ariaLabel,
   className,
 }: AboutBigTypeStackProps) => {
@@ -199,14 +199,14 @@ const AboutBigTypeStack = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 }}
-            className="relative mt-12 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 shadow-xs flex items-center justify-center border border-border/40"
+            className="relative mt-12 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 shadow-xs flex items-center justify-center border border-border/40 p-4"
           >
             <MotionMedia
               src={productImageSrc}
               alt={productImageAlt}
               loading="lazy"
               decoding="async"
-              className="size-full object-cover"
+              className="size-full object-contain"
             />
           </motion.div>
         )}
