@@ -199,14 +199,14 @@ const AboutBigTypeStack = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 }}
-            className="relative mt-12 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/40 shadow-sm flex items-center justify-center border border-border/30"
+            className="relative mt-12 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 shadow-xs flex items-center justify-center border border-border/40"
           >
             <MotionMedia
               src={productImageSrc}
               alt={productImageAlt}
               loading="lazy"
               decoding="async"
-              className="size-full object-contain"
+              className="size-full object-cover"
             />
           </motion.div>
         )}

@@ -12,39 +12,46 @@ type Fact = { label: string; value: string; location?: string; imageSrc?: string
 
 const DEFAULT_ITEMS: Fact[] = [
   {
-    label: "Spa & Wellness",
-    value: "Custom made-to-order spa daybeds, loungers, and wellness area furniture.",
-    location: "DESIGN CONCEPT",
+    label: "Private Villa Dining & Living",
+    value: "Custom teak dining set, handcrafted chairs, and bespoke living room furniture.",
+    location: "SEMINYAK, BALI",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
-    imageAlt: "Spa & Wellness made-to-order furniture concept"
+    imageAlt: "Custom teak dining set for private villa"
   },
   {
-    label: "Poolside Furniture",
-    value: "Weather-resistant teak loungers, outdoor daybeds, and poolside tables.",
-    location: "DESIGN CONCEPT",
+    label: "Resort Poolside Loungers",
+    value: "Weather-resistant teak sun loungers, outdoor daybeds, and poolside side tables.",
+    location: "PERERENAN, BALI",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
-    imageAlt: "Poolside outdoor teak furniture concept"
+    imageAlt: "Teak sun loungers and outdoor pool daybeds"
   },
   {
     label: "Custom Kitchen Cabinetry",
-    value: "Bespoke kitchen units, storage islands, and custom joinery solutions.",
-    location: "DESIGN CONCEPT",
+    value: "Bespoke kitchen units, solid timber joinery, and custom storage islands.",
+    location: "KEROBOKAN, BALI",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
-    imageAlt: "Custom kitchen cabinetry joinery concept"
+    imageAlt: "Bespoke solid timber kitchen cabinetry"
   },
   {
-    label: "Restaurant Seating",
-    value: "Tailored dining tables, chairs, benches, and bar seating for hospitality.",
-    location: "DESIGN CONCEPT",
+    label: "Restaurant & Cafe Seating",
+    value: "Tailored dining tables, chairs, benches, and guest seating for hospitality.",
+    location: "BERAWA, BALI",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
-    imageAlt: "Restaurant and cafe seating furniture concept"
+    imageAlt: "Custom restaurant dining tables and seating"
   },
   {
-    label: "Reception & Lounge",
-    value: "Lobby seating, reception desks, and feature furniture for commercial spaces.",
-    location: "DESIGN CONCEPT",
+    label: "Hotel & Lounge Feature Seating",
+    value: "Lobby lounge chairs, reception feature furniture, and executive suites.",
+    location: "ULUWATU, BALI",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
-    imageAlt: "Reception and lounge feature furniture concept"
+    imageAlt: "Hotel reception lounge chairs and feature furniture"
+  },
+  {
+    label: "Outdoor Villa Terrace Dining",
+    value: "Teak outdoor dining set and weather-treated terrace chairs.",
+    location: "CANGGU, BALI",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
+    imageAlt: "Vinaka Villa Canggu outdoor teak dining set"
   }
 ];
 
@@ -67,9 +74,9 @@ type MetricsMechanicalHeartProps = {
 };
 
 const MetricsMechanicalHeart = ({
-  titleMuted = "FURNITURE",
-  title = "CONCEPTS",
-  script = "A selection of made-to-order furniture concepts for homes, hospitality and outdoor spaces.",
+  titleMuted = "SELECTED",
+  title = "PROJECTS",
+  script = "A selection of our real completed custom furniture projects across luxury villas, resorts, and restaurants.",
   items = DEFAULT_ITEMS,
   counterFrom = 2005,
   counterTo = 2026,
@@ -77,8 +84,8 @@ const MetricsMechanicalHeart = ({
   ariaLabel,
   model,
   media = "image",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
-  productImageAlt = "Bali Best Buy Furniture design concepts showcase portfolio",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
+  productImageAlt = "Bali Best Buy Furniture completed project photo",
   className,
 }: MetricsMechanicalHeartProps) => {
   const reduce = !!useReducedMotion();
@@ -146,14 +153,14 @@ const MetricsMechanicalHeart = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-              className="relative my-10 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/40 shadow-xs flex items-center justify-center border border-border/30"
+              className="relative my-10 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 border border-border/40 shadow-xs flex items-center justify-center"
             >
               <MotionMedia
                 src={productImageSrc}
                 alt={productImageAlt ?? ""}
                 loading="lazy"
                 decoding="async"
-                className="size-full object-contain"
+                className="size-full object-cover"
               />
             </motion.div>
           )
@@ -171,13 +178,13 @@ const MetricsMechanicalHeart = ({
             >
               <div>
                 {item.imageSrc && (
-                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 flex items-center justify-center border border-border/20">
+                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 flex items-center justify-center border border-border/30">
                     <MotionMedia
                       src={item.imageSrc}
                       alt={item.imageAlt ?? item.label}
                       loading="lazy"
                       decoding="async"
-                      className="size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                      className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 )}

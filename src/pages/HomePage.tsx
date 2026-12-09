@@ -84,28 +84,28 @@ export default function HomePage() {
               title: "Villas & Private Homes",
               type: "Dining, living, bedroom and storage pieces",
               value: "Made to Order",
-              imageSrc: "https://images.pexels.com/photos/5252538/pexels-photo-5252538.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=5252538",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
               imageAlt: "Dining, living, bedroom and storage pieces for private villas"
             },
             {
               title: "Resorts & Hospitality",
               type: "Guest rooms, reception, lounges and poolside furniture",
               value: "Made to Order",
-              imageSrc: "https://images.pexels.com/photos/15010963/pexels-photo-15010963.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=15010963",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
               imageAlt: "Guest rooms, reception, lounges and poolside furniture for resorts"
             },
             {
               title: "Restaurants & Cafes",
               type: "Tables, chairs, benches and guest-facing furniture",
               value: "Made to Order",
-              imageSrc: "https://images.pexels.com/photos/31071253/pexels-photo-31071253.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=31071253",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
               imageAlt: "Tables, chairs, benches and guest-facing furniture for restaurants and cafes"
             },
             {
               title: "Custom Cabinetry",
               type: "Kitchens, storage and built-in furniture",
               value: "Made to Order",
-              imageSrc: "https://images.pexels.com/photos/8089082/pexels-photo-8089082.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=8089082",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
               imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
             }
           ]}
@@ -122,14 +122,58 @@ export default function HomePage() {
 
       <div id="concepts" data-webild-section="MetricsMechanicalHeart" data-webild-section-id="MetricsMechanicalHeart-1" data-section="concepts">
         <MetricsMechanicalHeart
-          titleMuted="FURNITURE"
-          title="CONCEPTS"
-          script="A selection of made-to-order furniture concepts for homes, hospitality and outdoor spaces."
+          titleMuted="SELECTED"
+          title="PROJECTS"
+          script="Real completed custom furniture projects across Bali and international private residences, resorts & restaurants."
           counterFrom={2005}
           counterTo={2026}
           media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png"
-          productImageAlt="Bali Best Buy Furniture design concepts showcase portfolio"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg"
+          productImageAlt="Bali Best Buy Furniture Vinaka Villa Canggu outdoor dining set"
+          items={[
+            {
+              label: "Private Villa Dining & Living",
+              value: "Custom teak dining set, handcrafted chairs, and bespoke living room furniture.",
+              location: "SEMINYAK, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
+              imageAlt: "Custom teak dining set for private villa"
+            },
+            {
+              label: "Resort Poolside Loungers",
+              value: "Weather-resistant teak sun loungers, outdoor daybeds, and poolside side tables.",
+              location: "PERERENAN, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
+              imageAlt: "Teak sun loungers and outdoor pool daybeds"
+            },
+            {
+              label: "Custom Kitchen Cabinetry",
+              value: "Bespoke kitchen units, solid timber joinery, and custom storage islands.",
+              location: "KEROBOKAN, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
+              imageAlt: "Bespoke solid timber kitchen cabinetry"
+            },
+            {
+              label: "Restaurant & Cafe Seating",
+              value: "Tailored dining tables, chairs, benches, and guest seating for hospitality.",
+              location: "BERAWA, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
+              imageAlt: "Custom restaurant dining tables and seating"
+            },
+            {
+              label: "Hotel & Lounge Feature Seating",
+              value: "Lobby lounge chairs, reception feature furniture, and executive suites.",
+              location: "ULUWATU, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
+              imageAlt: "Hotel reception lounge chairs and feature furniture"
+            },
+            {
+              label: "Outdoor Villa Terrace Dining",
+              value: "Teak outdoor dining set and weather-treated terrace chairs.",
+              location: "CANGGU, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg",
+              imageAlt: "Vinaka Villa Canggu outdoor teak dining set"
+            }
+          ]}
         />
       </div>
 
