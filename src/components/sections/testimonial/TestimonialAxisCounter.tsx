@@ -59,7 +59,7 @@ const TestimonialAxisCounter = ({
           {script && (
             <motion.p
               {...rise(0)}
-              className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-tint-3"
+              className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-foreground"
             >
               {script}
             </motion.p>
@@ -107,8 +107,9 @@ const TestimonialAxisCounter = ({
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: index * 0.08 }}
               className={cn(
-                "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.5rem,3vw,2.5rem)] text-deep transition-all duration-300",
+                "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.5rem,3vw,2.5rem)] transition-all duration-300",
                 TINTS[index % TINTS.length],
+                index % TINTS.length === 2 ? "text-white" : "text-deep",
                 index === active ? "ring-2 ring-foreground/20 scale-[1.01]" : "opacity-90"
               )}
             >

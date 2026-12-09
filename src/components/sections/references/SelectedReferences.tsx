@@ -74,7 +74,7 @@ export default function SelectedReferences({
   catalogues = DEFAULT_CATALOGUES,
   model,
   media = "image",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png",
+  productImageSrc,
   productImageAlt = "Bali Best Buy Furniture completed project reference showcase",
   ariaLabel,
   className,
@@ -105,7 +105,7 @@ export default function SelectedReferences({
             <div className="flex flex-col gap-2">
               <motion.p
                 {...rise(0)}
-                className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-tint-1"
+                className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:size-2 before:rounded-full before:bg-foreground"
               >
                 PROJECT ARCHIVE & REFERENCES
               </motion.p>

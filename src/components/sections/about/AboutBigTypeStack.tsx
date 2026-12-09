@@ -156,7 +156,7 @@ const AboutBigTypeStack = ({
               </p>
             </div>
 
-            <blockquote className="rounded-[var(--radius)] bg-background/50 p-4 italic text-[length:var(--text-body)] leading-[1.5] text-deep/90 border-l-2 border-accent">
+            <blockquote className="rounded-[var(--radius)] bg-background/50 p-4 italic text-[length:var(--text-body)] leading-[1.5] text-deep/90 border-l-2 border-foreground">
               "{founderQuote}"
             </blockquote>
           </motion.div>
@@ -171,8 +171,8 @@ const AboutBigTypeStack = ({
                 viewport={{ once: true }}
                 transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 + index * 0.08 }}
                 className={cn(
-                  "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.5rem,2.8vw,2.25rem)] text-deep",
-                  index % 2 === 0 ? "bg-tint-2" : "bg-tint-3"
+                  "flex flex-col justify-between rounded-[var(--radius-card)] p-[clamp(1.5rem,2.8vw,2.25rem)]",
+                  index % 2 === 0 ? "bg-tint-2 text-deep" : "bg-tint-3 text-white"
                 )}
               >
                 <div>

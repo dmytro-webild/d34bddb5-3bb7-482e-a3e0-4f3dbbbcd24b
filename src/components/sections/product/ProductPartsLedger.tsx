@@ -63,7 +63,11 @@ const CapabilityCard = ({ item, index, last, reduce, fallbackImageSrc, fallbackI
       >
         <motion.div
           style={{ scale }}
-          className={cn("relative origin-top overflow-hidden rounded-[var(--radius-card)] text-deep", TINTS[index % TINTS.length])}
+          className={cn(
+            "relative origin-top overflow-hidden rounded-[var(--radius-card)]",
+            TINTS[index % TINTS.length],
+            index % TINTS.length === 2 ? "text-white" : "text-deep"
+          )}
         >
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-[var(--gap)] gap-y-[clamp(1.5rem,3vw,2.5rem)] p-[clamp(1.25rem,2.6vw,2.5rem)] lg:min-h-[clamp(18rem,24vw,22rem)] lg:grid-cols-12">
             <motion.p
@@ -178,7 +182,7 @@ const ProductPartsLedger = ({
           <div className="flex flex-col gap-2">
             {label && (
               <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-2">
-                <span className="size-2 rounded-full bg-tint-3" />
+                <span className="size-2 rounded-full bg-foreground" />
                 <span>{label}</span>
               </p>
             )}
