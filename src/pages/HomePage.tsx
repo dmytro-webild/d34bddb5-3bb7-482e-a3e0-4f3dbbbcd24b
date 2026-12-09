@@ -16,7 +16,7 @@ export default function HomePage() {
       <ScrollToneBackdrop />
 
       <ModelStage
-        src="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
+        src="https://storage.googleapis.com/webild/default/models/chair-shell/model.6eabacb60664.glb"
         scale={1.2}
       />
 
@@ -123,55 +123,53 @@ export default function HomePage() {
       <div id="concepts" data-webild-section="MetricsMechanicalHeart" data-webild-section-id="MetricsMechanicalHeart-1" data-section="concepts">
         <MetricsMechanicalHeart
           titleMuted="SELECTED"
-          title="PROJECTS"
-          script="Real completed custom furniture projects across Bali and international private residences, resorts & restaurants."
+          title="FURNITURE"
+          script="A curated selection of real completed custom teak furniture projects across villas, resorts & restaurants."
           counterFrom={2005}
           counterTo={2026}
           media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg"
-          productImageAlt="Bali Best Buy Furniture Vinaka Villa Canggu outdoor dining set"
           items={[
             {
-              label: "Private Villa Dining & Living",
-              value: "Custom teak dining set, handcrafted chairs, and bespoke living room furniture.",
+              label: "Custom Teak Dining Set",
+              value: "Solid teak dining table with handcrafted matching chairs for private villa dining.",
               location: "SEMINYAK, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg?_wi=3",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
               imageAlt: "Custom teak dining set for private villa"
             },
             {
               label: "Resort Poolside Loungers",
               value: "Weather-resistant teak sun loungers, outdoor daybeds, and poolside side tables.",
               location: "PERERENAN, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg?_wi=3",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
               imageAlt: "Teak sun loungers and outdoor pool daybeds"
             },
             {
-              label: "Custom Kitchen Cabinetry",
-              value: "Bespoke kitchen units, solid timber joinery, and custom storage islands.",
+              label: "Bespoke Kitchen Cabinetry",
+              value: "Custom kitchen island, solid timber joinery, and tailored storage units.",
               location: "KEROBOKAN, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg?_wi=3",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
               imageAlt: "Bespoke solid timber kitchen cabinetry"
             },
             {
               label: "Restaurant & Cafe Seating",
               value: "Tailored dining tables, chairs, benches, and guest seating for hospitality.",
               location: "BERAWA, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg?_wi=3",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
               imageAlt: "Custom restaurant dining tables and seating"
             },
             {
-              label: "Hotel & Lounge Feature Seating",
+              label: "Hotel Lounge Feature Seating",
               value: "Lobby lounge chairs, reception feature furniture, and executive suites.",
               location: "ULUWATU, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg?_wi=2",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
               imageAlt: "Hotel reception lounge chairs and feature furniture"
             },
             {
-              label: "Outdoor Villa Terrace Dining",
-              value: "Teak outdoor dining set and weather-treated terrace chairs.",
-              location: "CANGGU, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-av1zbog1.jpg?_wi=2",
-              imageAlt: "Vinaka Villa Canggu outdoor teak dining set"
+              label: "Villa Interior Furniture Suite",
+              value: "Custom teak bedroom suite, wardrobes, and tailored living area furniture.",
+              location: "SANUR, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-14yqqu2v.jpg",
+              imageAlt: "Custom teak villa interior furniture suite"
             }
           ]}
         />
