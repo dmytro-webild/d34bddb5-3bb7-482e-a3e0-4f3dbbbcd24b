@@ -35,8 +35,6 @@ export default function HomePage() {
           model="EST. 2005"
           introDelay={2.6}
           media="model"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
-          productImageAlt="Bali Best Buy Furniture custom made to order teak design"
         />
       </div>
 
