@@ -127,21 +127,21 @@ export default function SelectedReferences({
           )}
         </div>
 
-        {/* Oval Visual Preview Banner */}
+        {/* Visual Preview Banner */}
         {productImageSrc && (
           <motion.div
             initial={reduce ? false : { opacity: 0, y: "1.5rem" }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="relative my-10 aspect-[21/9] w-full overflow-hidden rounded-full bg-muted shadow-xs"
+            className="relative my-10 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/40 shadow-xs flex items-center justify-center border border-border/30"
           >
             <MotionMedia
               src={productImageSrc}
               alt={productImageAlt}
               loading="lazy"
               decoding="async"
-              className="size-full object-cover"
+              className="size-full object-contain"
             />
           </motion.div>
         )}

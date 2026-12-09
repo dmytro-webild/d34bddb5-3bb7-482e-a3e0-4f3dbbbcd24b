@@ -29,9 +29,9 @@ type MetricsMechanicalHeartProps = {
 };
 
 const MetricsMechanicalHeart = ({
-  titleMuted = "SELECTED",
-  title = "PROJECTS",
-  script = "Showcase of Hospitality, Dining & Luxury Villa Projects in Bali & Lombok",
+  titleMuted = "FURNITURE",
+  title = "CONCEPTS",
+  script = "A selection of made-to-order furniture concepts for homes, hospitality and outdoor spaces.",
   items = [],
   counterFrom = 2005,
   counterTo = 2026,
@@ -39,8 +39,8 @@ const MetricsMechanicalHeart = ({
   ariaLabel,
   model,
   media = "image",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-37k4l0t5.jpg",
-  productImageAlt = "Bali Best Buy Furniture selected projects showcase portfolio",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
+  productImageAlt = "Bali Best Buy Furniture design concepts showcase portfolio",
   className,
 }: MetricsMechanicalHeartProps) => {
   const reduce = !!useReducedMotion();
@@ -108,14 +108,14 @@ const MetricsMechanicalHeart = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-              className="relative my-10 aspect-[21/9] w-full overflow-hidden rounded-full bg-muted/40 shadow-xs"
+              className="relative my-10 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/40 shadow-xs flex items-center justify-center border border-border/30"
             >
               <MotionMedia
                 src={productImageSrc}
                 alt={productImageAlt ?? ""}
                 loading="lazy"
                 decoding="async"
-                className="size-full object-cover"
+                className="size-full object-contain"
               />
             </motion.div>
           )
@@ -133,19 +133,19 @@ const MetricsMechanicalHeart = ({
             >
               <div>
                 {item.imageSrc && (
-                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/30">
+                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 flex items-center justify-center border border-border/20">
                     <MotionMedia
                       src={item.imageSrc}
                       alt={item.imageAlt ?? item.label}
                       loading="lazy"
                       decoding="async"
-                      className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                     />
                   </div>
                 )}
                 <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-2">
                   <span>0{index + 1}</span>
-                  <span>{item.location ?? "BALI & LOMBOK"}</span>
+                  <span>{item.location ?? "DESIGN CONCEPT"}</span>
                 </div>
                 <h3 className="text-[length:var(--text-h3)] font-medium leading-[1.2] tracking-[var(--heading-tracking)] text-foreground mb-2 group-hover:text-muted-foreground transition-colors">
                   {item.label}
