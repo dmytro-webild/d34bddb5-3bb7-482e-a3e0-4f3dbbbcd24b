@@ -36,6 +36,7 @@ export default function HeroWordmarkDial({
   modelLabel = "EST. BALI",
   model = "2005",
   productImageSrc,
+  productImageAlt,
   ariaLabel,
   className,
 }: HeroWordmarkDialProps) {
@@ -57,6 +58,8 @@ export default function HeroWordmarkDial({
       length={2.4}
       ariaLabel={ariaLabel}
       className={className}
+      productImageSrc={productImageSrc}
+      productImageAlt={productImageAlt}
     />
   );
 }

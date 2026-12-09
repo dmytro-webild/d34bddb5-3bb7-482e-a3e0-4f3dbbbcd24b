@@ -75,15 +75,15 @@ const CapabilityCard = ({ item, index, last, reduce, fallbackImageSrc, fallbackI
               {String(index + 1).padStart(2, "0")}
             </motion.p>
             {imageSrc && (
-              <div className="col-start-2 row-start-1 aspect-[3/4] w-[clamp(5rem,22vw,7rem)] overflow-hidden rounded-full lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[clamp(14rem,20vw,18rem)] lg:w-full lg:rounded-full">
-                <div className="relative h-full w-full overflow-hidden rounded-full">
+              <div className="col-start-2 row-start-1 aspect-[3/4] w-[clamp(5rem,22vw,7rem)] overflow-hidden rounded-[var(--radius-image)] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[clamp(14rem,20vw,18rem)] lg:w-full lg:rounded-[var(--radius-image)]">
+                <div className="relative h-full w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/20 flex items-center justify-center">
                   <MotionMedia
                     src={imageSrc}
                     alt={imageAlt}
                     loading="lazy"
                     decoding="async"
-                    variants={{ hidden: { scale: 1.12 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    variants={{ hidden: { scale: 1.05 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
+                    className="absolute inset-0 h-full w-full object-contain"
                   />
                 </div>
               </div>

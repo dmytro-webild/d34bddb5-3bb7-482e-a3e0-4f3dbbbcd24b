@@ -134,14 +134,14 @@ const AboutBigTypeStack = ({
             className="flex flex-col justify-between rounded-[var(--radius-card)] bg-tint-1 p-[clamp(1.5rem,3vw,2.5rem)] text-deep lg:col-span-5"
           >
             <div>
-              {/* Oval Founder Portrait */}
-              <div className="relative mx-auto mb-6 aspect-[4/5] w-full max-w-[260px] overflow-hidden rounded-full shadow-md ring-4 ring-background/60">
+              {/* Founder Portrait */}
+              <div className="relative mx-auto mb-6 aspect-[4/5] w-full max-w-[260px] overflow-hidden rounded-[var(--radius-image)] bg-muted/20 flex items-center justify-center border border-border/30 shadow-md ring-1 ring-border/30">
                 <MotionMedia
                   src={founderImageSrc}
                   alt={founderImageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="size-full object-cover"
+                  className="size-full object-contain"
                 />
               </div>
 
@@ -192,21 +192,21 @@ const AboutBigTypeStack = ({
           </div>
         </div>
 
-        {/* Oval Workshop Showcase Banner */}
+        {/* Workshop Showcase Banner */}
         {productImageSrc && (
           <motion.div
             initial={reduce ? false : { opacity: 0, y: "1.5rem" }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 }}
-            className="relative mt-12 aspect-[21/9] w-full overflow-hidden rounded-full bg-muted shadow-sm"
+            className="relative mt-12 aspect-[21/9] md:aspect-[2.4/1] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/40 shadow-sm flex items-center justify-center border border-border/30"
           >
             <MotionMedia
               src={productImageSrc}
               alt={productImageAlt}
               loading="lazy"
               decoding="async"
-              className="size-full object-cover"
+              className="size-full object-contain"
             />
           </motion.div>
         )}

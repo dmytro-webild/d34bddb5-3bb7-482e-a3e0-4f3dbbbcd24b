@@ -124,51 +124,39 @@ export default function HomePage() {
 
       <div id="projects" data-webild-section="MetricsMechanicalHeart" data-webild-section-id="MetricsMechanicalHeart-1" data-section="projects" data-scene>
         <MetricsMechanicalHeart
-          titleMuted="SELECTED"
-          title="PROJECTS"
-          script="Real spaces. Made-to-order furniture. Six documented hospitality, residential and restaurant projects."
+          titleMuted="FURNITURE"
+          title="CONCEPTS"
+          script="A selection of made-to-order furniture concepts for homes, hospitality and outdoor spaces."
           items={[
             {
-              label: "Hiliwatu Resort",
-              location: "Ubud / Bali",
-              value: "Made-to-order furniture for guest rooms, lobby seating, cafe settings and poolside areas.",
+              label: "Spa & Wellness",
+              value: "Made-to-order spa massage tables, lounge beds and towel storage furniture for wellness spaces.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640004-qcz36n60.png",
-              imageAlt: "Hiliwatu Resort Ubud custom teak guest room and spa furniture"
+              imageAlt: "Spa & Wellness custom furniture concept"
             },
             {
-              label: "Lokale Resort & Villa",
-              location: "Pererenan / Bali",
-              value: "Furniture for reception, front office and guest rooms, including shared lounge settings.",
+              label: "Poolside Furniture",
+              value: "Teak sun loungers, outdoor side tables and parasol shade structures designed for pool decks.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640006-vjs9xeai.png",
-              imageAlt: "Lokale Resort & Villa Pererenan poolside sun loungers and outdoor shade parasol"
+              imageAlt: "Poolside Furniture custom teak concept"
             },
             {
-              label: "Vinaka Villa",
-              location: "Canggu / Bali",
-              value: "One villa. Four distinct furniture areas: dining area, kitchen, lounge and bedroom.",
+              label: "Custom Kitchen Cabinetry",
+              value: "Custom teak kitchen cabinetry, islands and wall-mounted storage modules for residential spaces.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640007-296xqnin.png",
-              imageAlt: "Vinaka Villa Canggu custom teak kitchen cabinetry and kitchen island"
+              imageAlt: "Custom Kitchen Cabinetry concept"
             },
             {
-              label: "Nasi Lemak Wak Teni",
-              location: "Discovery Mall / Kuta",
-              value: "Custom restaurant furniture, including dining tables, chairs and banquette seating (Interior design: Bali Best Design).",
+              label: "Restaurant Seating",
+              value: "Bespoke banquette seating booths, solid teak dining tables and matching restaurant chairs.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640009-pn1spb2y.png",
-              imageAlt: "Nasi Lemak Wak Teni restaurant custom banquette seating and dining set"
+              imageAlt: "Restaurant Seating custom furniture concept"
             },
             {
-              label: "Goemerot Restaurant",
-              location: "Trans Studio Mall / Denpasar",
-              value: "Custom dining tables and chairs made for the restaurant area, shown during installation.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png?_wi=1",
-              imageAlt: "Goemerot Restaurant Trans Studio Mall custom teak dining tables and chairs"
-            },
-            {
-              label: "Boni Beach Restaurant",
-              location: "Selong Belanak / Lombok",
-              value: "Made-to-order teak dining tables and chairs produced for a coastal restaurant environment.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png?_wi=2",
-              imageAlt: "Boni Beach Restaurant Lombok coastal teak dining set"
+              label: "Reception & Lounge",
+              value: "Custom slatted wood reception counters, organic coffee tables and comfortable lounge armchairs.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
+              imageAlt: "Reception & Lounge custom furniture concept"
             }
           ]}
           counterFrom={2005}
@@ -177,7 +165,7 @@ export default function HomePage() {
           tone="dark"
           media="image"
           productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png"
-          productImageAlt="Selected BBBF project showcase preview"
+          productImageAlt="Bali Best Buy Furniture design concepts showcase preview"
         />
       </div>
 

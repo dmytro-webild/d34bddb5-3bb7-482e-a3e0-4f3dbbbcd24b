@@ -20,6 +20,8 @@ type ScreenWellHeroProps = {
   ariaLabel?: string;
   className?: string;
   titleClassName?: string;
+  productImageSrc?: string;
+  productImageAlt?: string;
 };
 
 const DEFAULT_TEAK_SCREENS = [
@@ -51,7 +53,7 @@ function makeRoundedMask() {
   ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = "#fff";
   ctx.beginPath();
-  ctx.roundRect(2, 2, w - 4, h - 4, 28);
+  ctx.roundRect(2, 2, w - 4, h - 4, 8);
   ctx.fill();
   return new THREE.CanvasTexture(canvas);
 }
@@ -79,6 +81,8 @@ const ScreenWellHero = ({
   ariaLabel,
   className,
   titleClassName,
+  productImageSrc,
+  productImageAlt,
 }: ScreenWellHeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasHostRef = useRef<HTMLDivElement>(null);
@@ -393,6 +397,18 @@ const ScreenWellHero = ({
             <p className="max-w-[34em] text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
               {subtitle}
             </p>
+          )}
+
+          {productImageSrc && (
+            <div className="pointer-events-auto relative my-1 w-full max-w-xl aspect-[21/9] overflow-hidden rounded-[var(--radius-image)] bg-muted/40 border border-border/30 flex items-center justify-center shadow-md">
+              <img
+                src={productImageSrc}
+                alt={productImageAlt ?? "Furniture made to order."}
+                loading="eager"
+                decoding="async"
+                className="size-full object-contain"
+              />
+            </div>
           )}
 
           {(primaryButton || secondaryButton) && (
