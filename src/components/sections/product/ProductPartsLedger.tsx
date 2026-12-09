@@ -123,28 +123,28 @@ const DEFAULT_ITEMS: Part[] = [
     title: "Villas & Private Homes",
     type: "Dining, living, bedroom and storage pieces",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png?_wi=2",
     imageAlt: "Dining, living, bedroom and storage pieces for private villas"
   },
   {
     title: "Resorts & Hospitality",
     type: "Guest rooms, reception, lounges and poolside furniture",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png?_wi=2",
     imageAlt: "Guest rooms, reception, lounges and poolside furniture for resorts"
   },
   {
     title: "Restaurants & Cafes",
     type: "Tables, chairs, benches and guest-facing furniture",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170952-mn8cvbwg.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170952-mn8cvbwg.png?_wi=2",
     imageAlt: "Tables, chairs, benches and guest-facing furniture for restaurants and cafes"
   },
   {
     title: "Custom Cabinetry",
     type: "Kitchens, storage and built-in furniture",
     value: "Made to Order",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170953-obbrmzsj.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170953-obbrmzsj.png?_wi=2",
     imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
   }
 ];
