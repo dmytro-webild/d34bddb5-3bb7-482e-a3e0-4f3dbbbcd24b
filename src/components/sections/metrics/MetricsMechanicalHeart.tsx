@@ -10,6 +10,44 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Fact = { label: string; value: string; location?: string; imageSrc?: string; imageAlt?: string };
 
+const DEFAULT_ITEMS: Fact[] = [
+  {
+    label: "Spa & Wellness",
+    value: "Custom made-to-order spa daybeds, loungers, and wellness area furniture.",
+    location: "DESIGN CONCEPT",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
+    imageAlt: "Spa & Wellness made-to-order furniture concept"
+  },
+  {
+    label: "Poolside Furniture",
+    value: "Weather-resistant teak loungers, outdoor daybeds, and poolside tables.",
+    location: "DESIGN CONCEPT",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
+    imageAlt: "Poolside outdoor teak furniture concept"
+  },
+  {
+    label: "Custom Kitchen Cabinetry",
+    value: "Bespoke kitchen units, storage islands, and custom joinery solutions.",
+    location: "DESIGN CONCEPT",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
+    imageAlt: "Custom kitchen cabinetry joinery concept"
+  },
+  {
+    label: "Restaurant Seating",
+    value: "Tailored dining tables, chairs, benches, and bar seating for hospitality.",
+    location: "DESIGN CONCEPT",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
+    imageAlt: "Restaurant and cafe seating furniture concept"
+  },
+  {
+    label: "Reception & Lounge",
+    value: "Lobby seating, reception desks, and feature furniture for commercial spaces.",
+    location: "DESIGN CONCEPT",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
+    imageAlt: "Reception and lounge feature furniture concept"
+  }
+];
+
 type MetricsMechanicalHeartProps = {
   titleMuted?: string;
   title?: string;
@@ -32,7 +70,7 @@ const MetricsMechanicalHeart = ({
   titleMuted = "FURNITURE",
   title = "CONCEPTS",
   script = "A selection of made-to-order furniture concepts for homes, hospitality and outdoor spaces.",
-  items = [],
+  items = DEFAULT_ITEMS,
   counterFrom = 2005,
   counterTo = 2026,
   counterSuffix = "",

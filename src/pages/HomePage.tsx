@@ -1,6 +1,7 @@
 import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import AboutBigTypeStack from "@/components/sections/about/AboutBigTypeStack";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
+import MetricsMechanicalHeart from "@/components/sections/metrics/MetricsMechanicalHeart";
 import TestimonialAxisCounter from "@/components/sections/testimonial/TestimonialAxisCounter";
 import SelectedReferences from "@/components/sections/references/SelectedReferences";
 import FaqTrackedRows from "@/components/sections/faq/FaqTrackedRows";
@@ -116,6 +117,19 @@ export default function HomePage() {
           media="image"
           productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
           productImageAlt="Bali Best Buy Furniture custom capabilities overview"
+        />
+      </div>
+
+      <div id="concepts" data-webild-section="MetricsMechanicalHeart" data-webild-section-id="MetricsMechanicalHeart-1" data-section="concepts">
+        <MetricsMechanicalHeart
+          titleMuted="FURNITURE"
+          title="CONCEPTS"
+          script="A selection of made-to-order furniture concepts for homes, hospitality and outdoor spaces."
+          counterFrom={2005}
+          counterTo={2026}
+          media="image"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png"
+          productImageAlt="Bali Best Buy Furniture design concepts showcase portfolio"
         />
       </div>
 
