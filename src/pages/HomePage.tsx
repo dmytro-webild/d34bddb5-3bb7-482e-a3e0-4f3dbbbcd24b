@@ -1,7 +1,6 @@
 import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import AboutBigTypeStack from "@/components/sections/about/AboutBigTypeStack";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
-import MetricsMechanicalHeart from "@/components/sections/metrics/MetricsMechanicalHeart";
 import TestimonialAxisCounter from "@/components/sections/testimonial/TestimonialAxisCounter";
 import SelectedReferences from "@/components/sections/references/SelectedReferences";
 import FaqTrackedRows from "@/components/sections/faq/FaqTrackedRows";
@@ -119,53 +118,6 @@ export default function HomePage() {
           media="image"
           productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
           productImageAlt="Bali Best Buy Furniture custom capabilities overview"
-        />
-      </div>
-
-      <div id="projects" data-webild-section="MetricsMechanicalHeart" data-webild-section-id="MetricsMechanicalHeart-1" data-section="projects" data-scene>
-        <MetricsMechanicalHeart
-          titleMuted="FURNITURE"
-          title="CONCEPTS"
-          script="A selection of made-to-order furniture concepts for homes, hospitality and outdoor spaces."
-          items={[
-            {
-              label: "Spa & Wellness",
-              value: "Made-to-order spa massage tables, lounge beds and towel storage furniture for wellness spaces.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640004-qcz36n60.png",
-              imageAlt: "Spa & Wellness custom furniture concept"
-            },
-            {
-              label: "Poolside Furniture",
-              value: "Teak sun loungers, outdoor side tables and parasol shade structures designed for pool decks.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640006-vjs9xeai.png",
-              imageAlt: "Poolside Furniture custom teak concept"
-            },
-            {
-              label: "Custom Kitchen Cabinetry",
-              value: "Custom teak kitchen cabinetry, islands and wall-mounted storage modules for residential spaces.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640007-296xqnin.png",
-              imageAlt: "Custom Kitchen Cabinetry concept"
-            },
-            {
-              label: "Restaurant Seating",
-              value: "Bespoke banquette seating booths, solid teak dining tables and matching restaurant chairs.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640009-pn1spb2y.png",
-              imageAlt: "Restaurant Seating custom furniture concept"
-            },
-            {
-              label: "Reception & Lounge",
-              value: "Custom slatted wood reception counters, organic coffee tables and comfortable lounge armchairs.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png",
-              imageAlt: "Reception & Lounge custom furniture concept"
-            }
-          ]}
-          counterFrom={2005}
-          counterTo={2026}
-          counterSuffix=""
-          tone="dark"
-          media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796715640010-mcckl1et.png"
-          productImageAlt="Bali Best Buy Furniture design concepts showcase preview"
         />
       </div>
 
