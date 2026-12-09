@@ -7,18 +7,12 @@ import SelectedReferences from "@/components/sections/references/SelectedReferen
 import FaqTrackedRows from "@/components/sections/faq/FaqTrackedRows";
 import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import ModelStage from "@/components/kit/ModelStage";
 import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
 
 export default function HomePage() {
   return (
     <>
       <ScrollToneBackdrop />
-
-      <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/chair-shell/model.6eabacb60664.glb"
-        scale={1.2}
-      />
 
       <LoaderRingProgress />
 
