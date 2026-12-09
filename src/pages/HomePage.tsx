@@ -69,8 +69,8 @@ export default function HomePage() {
             }
           ]}
           media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
-          productImageAlt="Bali Best Buy Furniture workshop craftsmanship"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png"
+          productImageAlt="Bali Best Buy Furniture custom teak project showcase"
         />
       </div>
 
@@ -84,28 +84,28 @@ export default function HomePage() {
               title: "Villas & Private Homes",
               type: "Dining, living, bedroom and storage pieces",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg?_wi=2",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
               imageAlt: "Dining, living, bedroom and storage pieces for private villas"
             },
             {
               title: "Resorts & Hospitality",
               type: "Guest rooms, reception, lounges and poolside furniture",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg?_wi=2",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png",
               imageAlt: "Guest rooms, reception, lounges and poolside furniture for resorts"
             },
             {
               title: "Restaurants & Cafes",
               type: "Tables, chairs, benches and guest-facing furniture",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg?_wi=2",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170952-mn8cvbwg.png",
               imageAlt: "Tables, chairs, benches and guest-facing furniture for restaurants and cafes"
             },
             {
               title: "Custom Cabinetry",
               type: "Kitchens, storage and built-in furniture",
               value: "Made to Order",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg?_wi=2",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170953-obbrmzsj.png",
               imageAlt: "Kitchens, storage and built-in furniture custom cabinetry"
             }
           ]}
@@ -115,7 +115,7 @@ export default function HomePage() {
             scale: 0.75
           }}
           media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png"
           productImageAlt="Bali Best Buy Furniture custom capabilities overview"
         />
       </div>
@@ -128,48 +128,43 @@ export default function HomePage() {
           counterFrom={2005}
           counterTo={2026}
           media="image"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png"
+          productImageAlt="Bali Best Buy Furniture completed project showcase"
           items={[
             {
-              label: "Custom Teak Dining Set",
-              value: "Solid teak dining table with handcrafted matching chairs for private villa dining.",
+              label: "Custom Teak Dining & Living Suite",
+              value: "Solid teak sofa, handcrafted oval dining table, matching dining chairs, and cane mesh sideboard.",
               location: "SEMINYAK, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389827-2qjlmizf.jpg",
-              imageAlt: "Custom teak dining set for private villa"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170949-2060ysvw.png",
+              imageAlt: "Custom teak sofa, oval dining table, chairs and cane sideboard set"
             },
             {
-              label: "Resort Poolside Loungers",
-              value: "Weather-resistant teak sun loungers, outdoor daybeds, and poolside side tables.",
+              label: "Resort Reception & Lounge Suite",
+              value: "Fluted teak curved bar counter, woven rattan lounge armchairs, and organic solid teak coffee table.",
               location: "PERERENAN, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-zj244nnu.jpg",
-              imageAlt: "Teak sun loungers and outdoor pool daybeds"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170950-pa2ez0m2.png",
+              imageAlt: "Curved fluted teak reception bar counter and lounge armchairs"
             },
             {
-              label: "Bespoke Kitchen Cabinetry",
-              value: "Custom kitchen island, solid timber joinery, and tailored storage units.",
-              location: "KEROBOKAN, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389829-5w8uqir0.jpg",
-              imageAlt: "Bespoke solid timber kitchen cabinetry"
-            },
-            {
-              label: "Restaurant & Cafe Seating",
-              value: "Tailored dining tables, chairs, benches, and guest seating for hospitality.",
+              label: "Hospitality Dining & Booth Seating",
+              value: "Custom leather channel-tufted banquette, teak dining table, woven rattan armchairs, and spindle chairs.",
               location: "BERAWA, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796714389828-mphhlqcx.jpg",
-              imageAlt: "Custom restaurant dining tables and seating"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170952-mn8cvbwg.png",
+              imageAlt: "Custom leather banquette booth seating and teak dining table"
             },
             {
-              label: "Hotel Lounge Feature Seating",
-              value: "Lobby lounge chairs, reception feature furniture, and executive suites.",
+              label: "Bespoke Teak Kitchen & Cabinetry",
+              value: "Full-height solid teak kitchen cabinetry, fluted island, integrated wall oven, and built-in pantry.",
+              location: "KEROBOKAN, BALI",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170953-obbrmzsj.png",
+              imageAlt: "Custom solid teak kitchen cabinetry and fluted island counter"
+            },
+            {
+              label: "Villa Bedroom & Storage Suite",
+              value: "Tailored teak headboards, custom wardrobes, built-in storage, and handcrafted bedroom furniture.",
               location: "ULUWATU, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545743-th2he4lg.jpg",
-              imageAlt: "Hotel reception lounge chairs and feature furniture"
-            },
-            {
-              label: "Villa Interior Furniture Suite",
-              value: "Custom teak bedroom suite, wardrobes, and tailored living area furniture.",
-              location: "SANUR, BALI",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796710545744-14yqqu2v.jpg",
-              imageAlt: "Custom teak villa interior furniture suite"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NBABMUoSs2lUH28RcZUIi9noDW/uploaded-1796823170954-x2l139wm.png",
+              imageAlt: "Custom teak bedroom furniture suite and villa storage"
             }
           ]}
         />
