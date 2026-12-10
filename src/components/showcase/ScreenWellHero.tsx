@@ -48,8 +48,8 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const range = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
 
 function makeRoundedMask() {
-  const w = 640;
-  const h = 400;
+  const w = 512;
+  const h = 320;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -58,13 +58,17 @@ function makeRoundedMask() {
   ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = "#fff";
   ctx.beginPath();
-  ctx.roundRect(2, 2, w - 4, h - 4, 8);
+  ctx.roundRect(2, 2, w - 4, h - 4, 16);
   ctx.fill();
-  return new THREE.CanvasTexture(canvas);
+  const mask = new THREE.CanvasTexture(canvas);
+  mask.minFilter = THREE.LinearFilter;
+  mask.magFilter = THREE.LinearFilter;
+  mask.generateMipmaps = false;
+  return mask;
 }
 
 function makeCurvedScreen(width: number, height: number) {
-  const geometry = new THREE.PlaneGeometry(width, height, 32, 16);
+  const geometry = new THREE.PlaneGeometry(width, height, 12, 6);
   const pos = geometry.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const phi = pos.getX(i) / RADIUS;
@@ -100,8 +104,8 @@ const ScreenWellHero = ({
     if (!host || !section) return;
 
     const isMobile = window.innerWidth < 768;
-    const perRing = isMobile ? 9 : 12;
-    const ringCount = isMobile ? 12 : 15;
+    const perRing = isMobile ? 8 : 10;
+    const ringCount = isMobile ? 8 : 11;
 
     const slotAngle = (Math.PI * 2) / perRing;
     const panelW = RADIUS * slotAngle * FILL;
@@ -134,8 +138,8 @@ const ScreenWellHero = ({
     const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 80);
 
     const shaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(RADIUS + 0.05, RADIUS + 0.05, topY - floorY + 4, 48, 1, true),
-      new THREE.MeshBasicMaterial({ color: tone, side: THREE.BackSide, depthTest: false })
+      new THREE.CylinderGeometry(RADIUS + 0.05, RADIUS + 0.05, topY - floorY + 4, 32, 1, true),
+      new THREE.MeshBasicMaterial({ color: tone, side: THREE.BackSide, depthTest: true, depthWrite: false })
     );
     shaft.position.y = (topY + floorY) / 2;
     shaft.renderOrder = 0;
@@ -161,7 +165,7 @@ const ScreenWellHero = ({
         t = textureLoader.load(src);
       }
       t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      t.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
       return t;
     });
     const sharedMaterials = new Map<THREE.Texture, THREE.MeshBasicMaterial>();
@@ -219,16 +223,19 @@ const ScreenWellHero = ({
       for (let slot = 0; slot < perRing; slot++) {
         const base = baseTextures[siteAt[ring][slot]];
         const isVideo = base instanceof THREE.VideoTexture;
-        let material = isVideo ? sharedMaterials.get(base) : undefined;
+        let material = sharedMaterials.get(base);
         if (!material) {
-          const map = isVideo ? base : base.clone();
-          if (!isVideo) {
-            map.repeat.set(1, 1);
-          }
-          material = new THREE.MeshBasicMaterial({ map, alphaMap: roundedMask, color: 0xffffff, transparent: true, depthTest: false, depthWrite: false });
+          material = new THREE.MeshBasicMaterial({
+            map: base,
+            alphaMap: roundedMask,
+            color: 0xffffff,
+            transparent: true,
+            depthTest: true,
+            depthWrite: false,
+          });
           addWave(material);
           materials.push(material);
-          if (isVideo) sharedMaterials.set(base, material);
+          sharedMaterials.set(base, material);
         }
         const mesh = new THREE.Mesh(geometry, material);
         const a = slotAngle * slot + (ring % 2) * (slotAngle / 2);
@@ -351,10 +358,10 @@ const ScreenWellHero = ({
       io.disconnect();
       document.removeEventListener("visibilitychange", syncVideos);
       materials.forEach((m) => {
-        m.map?.dispose();
         m.dispose();
       });
       baseTextures.forEach((t) => t.dispose());
+      sharedMaterials.clear();
       videos.forEach((v) => {
         v.pause();
         v.removeAttribute("src");
