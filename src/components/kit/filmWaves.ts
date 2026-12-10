@@ -1,6 +1,6 @@
 import { Vector2, Vector4 } from "three";
 
-const WAVES = 14;
+const WAVES = 6;
 
 export const waveGlsl = `
 #define WAVES ${WAVES}
